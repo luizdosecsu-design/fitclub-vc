@@ -53,6 +53,8 @@ input:focus,textarea:focus{border-color:#fff}
 @media (max-width:760px){.mnav{flex-wrap:nowrap!important;gap:10px!important}.mnav>a:first-child{display:none!important}.hov{background:linear-gradient(0deg,#09090A 18%,rgba(9,9,10,.82) 55%,rgba(9,9,10,.55))!important}.mhero{min-height:0!important}.mhp{display:none!important}.mgbtn{padding:20px 22px!important}.mgbtn>span:last-child{display:none!important}.mgbtn .gt{font-size:24px!important}}
 @media (max-width:760px){body{font-size:16px}.mtop{flex-wrap:nowrap!important;gap:10px!important}.mtop a,.mtop span{white-space:nowrap}.mtop .gbtn{padding:10px 16px!important}.mtop img{height:24px!important}.eyebrow{font-size:12px!important;letter-spacing:2.5px!important}.mcar>*{flex-basis:86%}.pn,.pn.on,.pnw:hover .pn:hover,.pnw:hover .pn.on:not(:hover){height:440px}.pn .tx p{font-size:16px!important}.mpad{padding:30px 24px!important}}
 @media (min-width:761px) and (max-width:1100px){.estl{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pnw{height:460px}}
+@media (max-width:900px){.plgrid{grid-template-columns:1fr!important}.plgrid .mfirst{order:-1;transform:none!important;margin-top:14px}}
+.cchip{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#C7C7CC}.cmpbtn:hover .cmphint{color:#fff}@media (max-width:600px){.cmphint{display:none}}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 </style>
@@ -200,12 +202,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;op
 </section>
 
 
-<div id="unidades" style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,8vw,100px) 22px 50px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
-<div aria-hidden="true" class="orb" style="width:520px;height:320px;top:60px;left:50%;margin-left:-260px;opacity:.8"></div>
-<span aria-hidden="true" class="wm" style="top:70px;font-size:clamp(90px,22vw,330px)">Unidades</span>
-<span class="eyebrow" style="position:relative">Nossas unidades</span>
-<h2 class="rv" style="position:relative;font-size:clamp(38px,8vw,116px);line-height:.86"><span class="silver">Dois endereços</span><br><span class="serif" style="color:#C7C7CC;font-size:.6em">uma só comunidade</span></h2>
-<p class="mhp" style="position:relative;color:#A1A1A6;font-size:17px;max-width:520px;font-weight:300;line-height:1.6">Mar Grande, com vista total pro mar, e Coroa, nossa unidade mais nova. Com o Fit Prime você treina nas duas.</p>
+<div id="unidades" style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,8vw,100px) 22px 44px">
+<div class="rv" style="display:flex;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px"><span class="eyebrow" style="position:relative">Nossas unidades</span></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px;margin-top:26px">
+<h2 class="rv" style="position:relative;font-size:clamp(38px,8vw,116px);line-height:.86;text-align:left"><span class="silver">Dois endereços</span><br><span class="serif" style="color:#C7C7CC;font-size:.5em">uma só comunidade</span></h2>
+<p style="position:relative;color:#A1A1A6;font-size:16px;max-width:380px;font-weight:300;line-height:1.65;text-align:left">Mar Grande, com vista total pro mar, e Coroa, nossa unidade mais nova. Com o Fit Prime você treina nas duas.</p>
+</div>
 </div>
 
 
@@ -277,56 +279,79 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;op
 </div>
 </section>
 
-<div id="planos" style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,8vw,100px) 22px 50px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
-<div aria-hidden="true" class="orb" style="width:520px;height:320px;top:60px;left:50%;margin-left:-260px;opacity:.8"></div>
-<span aria-hidden="true" class="wm" style="top:70px;font-size:clamp(90px,22vw,330px)">Planos</span>
-<span class="eyebrow" style="position:relative">Conheça nossos</span>
-<h2 class="rv" style="position:relative;font-size:clamp(38px,8vw,116px);line-height:.86"><span class="silver">Planos</span><br><span class="serif" style="color:#C7C7CC;font-size:.6em">sem taxa, sem fidelidade</span></h2>
-<p class="mhp" style="position:relative;color:#A1A1A6;font-size:17px;max-width:520px;font-weight:300;line-height:1.6">Escolha o plano que combina com sua rotina. A matrícula leva um minuto e você começa no mesmo dia.</p>
+<div id="planos" style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,8vw,100px) 22px 44px">
+<div class="rv" style="display:flex;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px"><span class="eyebrow" style="position:relative">Planos e valores</span></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px;margin-top:26px">
+<h2 class="rv" style="position:relative;font-size:clamp(38px,8vw,116px);line-height:.86;text-align:left"><span class="silver">Escolha seu plano</span><br><span class="serif" style="color:#C7C7CC;font-size:.5em">sem taxa de matrícula</span></h2>
+<p style="position:relative;color:#A1A1A6;font-size:16px;max-width:380px;font-weight:300;line-height:1.65;text-align:left">Compare as opções e escolha a que combina com a sua rotina. A matrícula leva dois minutos.</p>
+</div>
 </div>
 
 
 
-<section style="max-width:1240px;margin:0 auto;padding:40px 22px 120px">
-<div class="mcar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px;align-items:center">
-<div class="glass rv" style="border-radius:30px;padding:38px;display:flex;flex-direction:column;gap:24px">
-<span class="eyebrow rv">Compromisso 12 meses</span>
-<h3 style="font-size:44px;line-height:.95">Plano Anual</h3>
-<div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;flex-wrap:wrap"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:40px">Consulte</span><span style="color:#8E8E93">valores com a equipe</span></div>
-<div style="display:flex;flex-direction:column;gap:14px;font-size:15px;color:#C7C7CC;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)">
-<span>— Melhor valor mensal</span><span>— Musculação, cardio e aulas</span><span>— Parcelado no cartão</span>
+<section style="max-width:1240px;margin:0 auto;padding:10px 28px 110px">
+<div class="plgrid" style="display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:18px;align-items:stretch">
+
+<article class="rv glass" style="border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="eyebrow rv">Compromisso anual</span><sc-if value="{{showSave}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:800;letter-spacing:1px;background:#4ADE80;color:#062b14;padding:6px 10px;border-radius:999px">ECONOMIZE {{saveYear}}</span></sc-if></div>
+<div><h3 style="font-size:38px;line-height:.95">Plano Anual</h3><p style="font-size:14px;color:#A1A1A6;margin-top:8px;line-height:1.5">Para quem já decidiu: 12 meses com o menor valor mensal.</p></div>
+<div style="padding:18px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)">
+<sc-if value="{{anualSet}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;flex-wrap:wrap"><span style="font-size:15px;color:#A1A1A6">R$</span><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:56px;line-height:1">{{anualVal}}</span><span style="color:#8E8E93">/mês</span></div><sc-if value="{{showSave}}" hint-placeholder-val="{{ false }}"><p style="font-size:13px;color:#4ADE80;margin-top:6px">{{saveMonth}} a menos por mês que o Fit Prime</p></sc-if></sc-if>
+<sc-if value="{{anualUnset}}" hint-placeholder-val="{{ true }}"><div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:30px;line-height:1">Valor sob consulta</div><p style="font-size:13px;color:#8E8E93;margin-top:6px">Fale com a equipe da unidade</p></sc-if>
 </div>
-<a href="matricula.html" class="glass rv" style="text-align:center;font-weight:700;padding:17px;border-radius:999px">Quero o Anual</a>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#E5E5EA">
+<li style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.14)"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg> Musculação, cardio e aulas</li>
+<li style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.14)"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg> Menor valor por mês</li>
+<li style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.14)"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg> Parcelado no cartão</li>
+</ul>
+<a href="matricula.html?plano=anual" class="btn2" style="margin-top:auto;text-align:center;font-weight:700;padding:16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);display:block">Escolher Plano Anual</a>
+</article>
+
+<article class="rv mfirst" style="position:relative;border-radius:30px;padding:38px 34px;display:flex;flex-direction:column;gap:22px;background:linear-gradient(180deg,#FFFFFF,#E9E9EC);color:#09090A;box-shadow:0 40px 100px -30px rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.6);transform:translateY(-14px)">
+<span style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#09090A;color:#fff;font-size:11px;font-weight:800;letter-spacing:2px;padding:8px 14px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.25)">★ MAIS ESCOLHIDO</span>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow" style="color:#3A3A3C">Assinatura mensal</span><span style="font-size:11px;font-weight:800;letter-spacing:1px;border:1.5px solid #09090A;padding:5px 9px;border-radius:999px">2 UNIDADES</span></div>
+<div><h3 style="font-size:48px;line-height:.92">Fit Prime</h3><p style="font-size:14px;color:#48484A;margin-top:8px;line-height:1.5">Liberdade total: treine nas duas unidades, quando quiser, sem fidelidade.</p></div>
+<div style="padding:18px 0;border-top:1px solid rgba(0,0,0,.1);border-bottom:1px solid rgba(0,0,0,.1)">
+<sc-if value="{{primeSet}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;flex-wrap:wrap"><span style="font-size:15px;color:#48484A">R$</span><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:64px;line-height:1">{{primeVal}}</span><span style="color:#636366">/mês</span></div></sc-if>
+<sc-if value="{{primeUnset}}" hint-placeholder-val="{{ true }}"><div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:34px;line-height:1">Valor sob consulta</div><p style="font-size:13px;color:#636366;margin-top:6px">Fale com a equipe da unidade</p></sc-if>
 </div>
-<div class="mfirst prime-ring" style="position:relative;border-radius:32px;padding:1.5px;background:linear-gradient(160deg,#FFFFFF,#5A5A5E 40%,#FFFFFF 100%);box-shadow:0 30px 90px -20px rgba(255,255,255,.25)">
-<div class="mpad" style="border-radius:31px;padding:44px 38px;background:linear-gradient(180deg,#1B1B1E,#0D0D0F);display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow" style="color:#fff">Assinatura</span><span style="font-size:11px;font-weight:700;letter-spacing:1.5px;background:#fff;color:#09090A;padding:7px 12px;border-radius:999px">MAIS ESCOLHIDO</span></div>
-<h3 style="font-size:64px;line-height:.9" class="silver">Fit Prime</h3>
-<div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;flex-wrap:wrap"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:64px">R$ 184</span><span style="color:#8E8E93">/mês</span></div>
-<div style="display:flex;flex-direction:column;gap:13px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)">
-<sc-for list="{{prime}}" as="it" hint-placeholder-count="7">
-<span style="display:flex;gap:12px;align-items:center;font-size:15px;color:#E5E5EA"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#09090A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg></span>{{it}}</span>
-</sc-for>
+<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:11px;font-size:15px">
+<sc-for list="{{prime}}" as="it" hint-placeholder-count="7"><li style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="11" fill="#09090A"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg> {{it}}</li></sc-for>
+</ul>
+<a href="matricula.html?plano=prime" style="margin-top:auto;text-align:center;background:#09090A;color:#fff;font-weight:800;padding:18px;border-radius:999px;display:block;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)">Assinar o Fit Prime →</a>
+</article>
+
+<article class="rv glass" style="border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:22px">
+<span class="eyebrow rv">Benefício corporativo</span>
+<div><h3 style="font-size:38px;line-height:.95">Wellhub &amp; TotalPass</h3><p style="font-size:14px;color:#A1A1A6;margin-top:8px;line-height:1.5">Já tem o benefício pela empresa? Use na Fit Club.</p></div>
+<div style="padding:18px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)"><div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:30px;line-height:1">Pelo aplicativo</div><p style="font-size:13px;color:#8E8E93;margin-top:6px">Conforme o plano da sua empresa</p></div>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#E5E5EA">
+<li style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.14)"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg> Check-in direto no app</li>
+<li style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.14)"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg> Aceito nas duas unidades</li>
+<li style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.14)"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg> Sem custo extra de matrícula</li>
+</ul>
+<a href="matricula.html?plano=beneficio" class="btn2" style="margin-top:auto;text-align:center;font-weight:700;padding:16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);display:block">Usar meu benefício</a>
+</article>
 </div>
-<a class="gbtn" href="matricula.html" style="text-align:center;font-weight:700;padding:18px;border-radius:999px">Assinar o Fit Prime</a>
-</div>
-</div>
-<div class="glass rv" style="border-radius:30px;padding:38px;display:flex;flex-direction:column;gap:24px">
-<span class="eyebrow rv">Benefício da empresa</span>
-<h3 style="font-size:44px;line-height:.95">Wellhub &amp;<br>TotalPass</h3>
-<p style="font-size:15px;line-height:1.65;color:#A1A1A6;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)">A Fit Club é parceira dos dois apps. Faça o check-in e treine em qualquer unidade com o benefício da sua empresa.</p>
-<a href="#unidades" class="glass rv" style="text-align:center;font-weight:700;padding:17px;border-radius:999px">Ver unidades</a>
-</div>
+
+<div class="rv glass" style="margin-top:28px;border-radius:24px;overflow:hidden">
+<button type="button" onClick="{{toggleCmp}}" class="cmpbtn" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:inherit;text-align:left"><span style="display:flex;align-items:center;gap:16px"><span style="width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 3v18M15 3v18" opacity=".45"/></svg></span><span style="display:flex;flex-direction:column;gap:6px"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:24px;text-transform:uppercase;line-height:1">Compare os planos</span><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="cchip">Anual</span><span class="cchip" style="background:#fff;color:#09090A;border-color:#fff">Fit Prime</span><span class="cchip">Benefício</span></span></span></span><span style="display:flex;align-items:center;gap:12px;flex:none"><span class="cmphint" style="font-size:13px;color:#A1A1A6">{{cmpLabel}}</span><span style="{{cmpBtnSt}}">+</span></span></button>
+<sc-if value="{{cmpOpen}}" hint-placeholder-val="{{ false }}">
+<div style="overflow-x:auto;border-top:1px solid rgba(255,255,255,.08)"><div style="min-width:560px">
+<div style="display:grid;grid-template-columns:1.6fr repeat(3,minmax(0,1fr));font-size:12px;letter-spacing:1.5px;color:#8E8E93;font-weight:700;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.06)"><span>RECURSO</span><span style="text-align:center">ANUAL</span><span style="text-align:center;color:#fff">FIT PRIME</span><span style="text-align:center">BENEFÍCIO</span></div>
+<sc-for list="{{compare}}" as="r" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:1.6fr repeat(3,minmax(0,1fr));font-size:14px;padding:15px 26px;border-bottom:1px solid rgba(255,255,255,.05);align-items:center"><span style="color:#E5E5EA">{{r.k}}</span><span style="display:flex;justify-content:center"><span style="{{r.aSt}}">{{r.a}}</span></span><span style="display:flex;justify-content:center;background:rgba(255,255,255,.05);margin:-15px 0;padding:15px 0"><span style="{{r.pSt}}">{{r.p}}</span></span><span style="display:flex;justify-content:center"><span style="{{r.bSt}}">{{r.b}}</span></span></div></sc-for>
+</div></div>
+</sc-if>
 </div>
 </section>
 
 
-<div id="aulas" style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,8vw,100px) 22px 50px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
-<div aria-hidden="true" class="orb" style="width:520px;height:320px;top:60px;left:50%;margin-left:-260px;opacity:.8"></div>
-<span aria-hidden="true" class="wm" style="top:70px;font-size:clamp(90px,22vw,330px)">Aulas</span>
-<span class="eyebrow" style="position:relative">Aulas coletivas</span>
-<h2 class="rv" style="position:relative;font-size:clamp(38px,8vw,116px);line-height:.86"><span class="silver">Grade da semana</span><br><span class="serif" style="color:#C7C7CC;font-size:.6em">unidade Mar Grande</span></h2>
-<p class="mhp" style="position:relative;color:#A1A1A6;font-size:17px;max-width:520px;font-weight:300;line-height:1.6">Aulas livres para alunos Fit Prime, com turmas kids de funcional e muay thai.</p>
+<div id="aulas" style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,8vw,100px) 22px 44px">
+<div class="rv" style="display:flex;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px"><span class="eyebrow" style="position:relative">Aulas coletivas</span></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px;margin-top:26px">
+<h2 class="rv" style="position:relative;font-size:clamp(38px,8vw,116px);line-height:.86;text-align:left"><span class="silver">Grade da semana</span><br><span class="serif" style="color:#C7C7CC;font-size:.5em">unidade Mar Grande</span></h2>
+<p style="position:relative;color:#A1A1A6;font-size:16px;max-width:380px;font-weight:300;line-height:1.65;text-align:left">Aulas livres para alunos Fit Prime, com turmas kids de funcional e muay thai.</p>
+</div>
 </div>
 
 <section style="max-width:1240px;margin:0 auto;padding:0 22px 130px">
@@ -444,7 +469,7 @@ window.__afterUpdate=function(){if(!io)return;document.querySelectorAll('.rv:not
 <script src="assets/runtime.js"></script>
 <script>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { faqOpen: false, revOpen: false, filter: 'Todas', intro: 'play', now: Date.now() }; }
+  constructor(p) { super(p); this.state = { faqOpen: false, cmpOpen: false, revOpen: false, filter: 'Todas', intro: 'play', now: Date.now() }; }
   componentDidMount() { this._t = setTimeout(() => this.endIntro(), 3500); this._iv = setInterval(() => this.setState({ now: Date.now() }), 1000); }
   componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._t2); clearInterval(this._iv); }
   bahia() {
@@ -455,6 +480,9 @@ class Component extends DCLogic {
   }
   endIntro() { if (this.state.intro !== 'play') return; this.setState({ intro: 'fade' }); this._t2 = setTimeout(() => this.setState({ intro: 'off' }), 800); }
   renderVals() {
+    // VALORES DOS PLANOS: coloque o número (ex.: 149.9) quando souber. Deixe null para mostrar "Valor sob consulta".
+    const PRECOS = { prime: null, anual: null };
+    const brl = (v) => v.toFixed(2).replace('.', ',').replace(/,00$/, '');
     const st = this.state;
     const week = [
       ['Seg', [['16h · 17h', 'Funcional Kids', 1], ['18h', 'Muay Thai'], ['19h', 'Fit Dance']]],
@@ -506,6 +534,12 @@ class Component extends DCLogic {
       clockShort: pad(t.h) + ':' + pad(t.m),
       status: isOpen ? 'ABERTA AGORA' : 'FECHADA AGORA',
       statusShort: isOpen ? 'ABERTA' : 'FECHADA',
+      primeSet: PRECOS.prime != null, primeUnset: PRECOS.prime == null, primeVal: PRECOS.prime != null ? brl(PRECOS.prime) : '',
+      anualSet: PRECOS.anual != null, anualUnset: PRECOS.anual == null, anualVal: PRECOS.anual != null ? brl(PRECOS.anual) : '',
+      showSave: PRECOS.prime != null && PRECOS.anual != null && PRECOS.prime > PRECOS.anual,
+      saveYear: PRECOS.prime != null && PRECOS.anual != null ? 'R$ ' + brl((PRECOS.prime - PRECOS.anual) * 12) + '/ANO' : '',
+      saveMonth: PRECOS.prime != null && PRECOS.anual != null ? 'R$ ' + brl(PRECOS.prime - PRECOS.anual) : '',
+      compare: [['Musculação e cardio', '✓', '✓', '✓'], ['Aulas coletivas', '✓', '✓', '✓'], ['Treinar nas 2 unidades', '—', '✓', '✓'], ['Sem fidelidade', '—', '✓', '✓'], ['Suspensão por licença médica', '—', '✓', '—'], ['Não prende o limite do cartão', '—', '✓', '—']].map((r) => { const ic = (v, hi) => 'width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;' + (v === '✓' ? (hi ? 'background:#fff;color:#09090A;box-shadow:0 0 18px rgba(255,255,255,.25)' : 'background:rgba(255,255,255,.12);color:#fff') : 'color:#48484A'); return { k: r[0], a: r[1], p: r[2], b: r[3], aSt: ic(r[1]), pSt: ic(r[2], 1), bSt: ic(r[3]) }; }),
       mapF: isOpen ? 'filter:none' : 'filter:grayscale(1) invert(.92) contrast(.9)',
       statusSub: sub,
       dot,
@@ -525,6 +559,7 @@ class Component extends DCLogic {
       faqOpen: st.faqOpen,
       faqIcon: st.faqOpen ? '−' : '+',
       faqHint: st.faqOpen ? 'Clique para fechar' : 'Taxa, cobrança, unidades e Wellhub/TotalPass. Clique para ver.',
+      cmpOpen: st.cmpOpen, cmpLabel: st.cmpOpen ? 'Fechar' : 'Ver detalhes', cmpBtnSt: 'width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:300;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s;' + (st.cmpOpen ? 'transform:rotate(45deg);background:#fff;color:#09090A' : 'background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)'), toggleCmp: () => this.setState({ cmpOpen: !st.cmpOpen }),
       toggleFaq: () => this.setState({ faqOpen: !st.faqOpen }),
       units: [
         { tag: 'MATRIZ', name: 'Mar Grande', img: 'assets/vista.webp', addr: 'Av. Beira Mar, 4562 – 2º andar, Mar Grande, Vera Cruz – BA', feats: ['Vista total pro mar', 'Elevador', 'Grade completa de aulas'], phone: '(71) 99702-7624', wa: 'https://wa.me/5571997027624', map: 'https://www.google.com/maps/search/?api=1&query=Fit+Club+Vera+Cruz&query_place_id=ChIJR1un3G4HFgcRQXPiu081Yec', bg: 'linear-gradient(180deg,#3A3D42 0%,#1C1D20 45%,#09090A 100%)', l1: 'width:300px;top:60px;left:-30px;transform:rotate(-12deg)', l2: 'width:260px;top:110px;right:-20px;transform:rotate(10deg);opacity:.7' },
