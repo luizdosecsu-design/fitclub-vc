@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fit Club VC — Academia em Mar Grande e Coroa</title>
+<meta name="description" content="Fit Club Vera Cruz: academia em Mar Grande e na Coroa, Ilha de Itaparica. Musculação, funcional, lutas e aulas coletivas. Plano Fit Prime sem taxa de matrícula e sem fidelidade.">
+<meta name="theme-color" content="#09090A">
+<meta property="og:title" content="Fit Club Vera Cruz">
+<meta property="og:description" content="Fit Club Vera Cruz: academia em Mar Grande e na Coroa, Ilha de Itaparica. Musculação, funcional, lutas e aulas coletivas. Plano Fit Prime sem taxa de matrícula e sem fidelidade.">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="icon" type="image/png" href="assets/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#09090A}
+a{color:inherit;text-decoration:none;transition:opacity .2s}a:hover{opacity:.88}
+h1,h2,h3{margin:0;font-family:'Archivo',sans-serif;font-stretch:70%;font-weight:800;text-transform:uppercase;letter-spacing:-.5px}
+p{margin:0}button{font-family:inherit;cursor:pointer;transition:all .15s}
+.silver{background:linear-gradient(180deg,#FFFFFF 0%,#D9D9DC 45%,#8E8E93 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.outline{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.serif{font-family:'Inter',sans-serif;font-style:normal;font-weight:300;text-transform:none;font-stretch:100%;letter-spacing:-.03em}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -28px rgba(0,0,0,.95),0 10px 20px -12px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+a.glass:hover,figure.glass:hover,div.glass:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 40px 80px -30px rgba(0,0,0,1),0 0 40px -10px rgba(255,255,255,.12)}
+.floor{position:absolute;left:-25%;right:-25%;bottom:-40px;height:420px;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(0deg,#000 10%,transparent 85%);mask-image:linear-gradient(0deg,#000 10%,transparent 85%);pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.wm{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.led{position:absolute;height:3px;border-radius:3px;background:#fff;box-shadow:0 0 12px 2px rgba(255,255,255,.9),0 0 48px 10px rgba(255,255,255,.25)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#A1A1A6}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+input,textarea{background:#0F0F11;color:#F5F5F4;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;font:500 16px Inter,sans-serif;outline:none}
+input:focus,textarea:focus{border-color:#fff}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(1.06)}
+.gbtn{background:#fff!important;color:#09090A!important;border:0;box-shadow:0 14px 34px -14px rgba(255,255,255,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.gbtn:hover{transform:translateY(-2px);box-shadow:0 20px 44px -14px rgba(255,255,255,.6);opacity:1}
+.rv{opacity:1}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 75%}}
+@keyframes rv{from{opacity:0;translate:0 44px;scale:.98;filter:blur(3px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+.in{animation:inUp 1.1s cubic-bezier(.16,1,.3,1) both}
+@keyframes inUp{from{opacity:0;translate:0 34px;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+.pnw{display:flex;gap:12px;height:540px}
+.pn{position:relative;flex:1;min-width:0;margin:0;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px -40px #000;transition:flex .7s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.pn.on,.pnw:hover .pn:hover{flex:3.4}.pnw:hover .pn.on:not(:hover){flex:1}
+.pn .tx{position:absolute;left:30px;right:30px;bottom:28px;opacity:0;transform:translateY(18px);transition:opacity .5s .1s,transform .5s .1s}
+.pn.on .tx,.pnw:hover .pn:hover .tx{opacity:1;transform:none}.pnw:hover .pn.on:not(:hover) .tx{opacity:0}
+.pn .lb{position:absolute;left:22px;bottom:28px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;letter-spacing:3px;color:#E5E5EA;transition:opacity .3s}
+.pn.on .lb,.pnw:hover .pn:hover .lb{opacity:0}.pnw:hover .pn.on:not(:hover) .lb{opacity:1}
+@keyframes pnGrow{from{height:110px}to{height:400px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@media (max-width:760px){.pnw{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pnw::-webkit-scrollbar{display:none}.pn,.pn.on,.pnw:hover .pn:hover,.pnw:hover .pn.on:not(:hover){flex:0 0 80%;height:440px;scroll-snap-align:center;animation:none!important;opacity:1!important}.pn .tx,.pnw:hover .pn.on:not(:hover) .tx{opacity:1;transform:none;left:22px;right:22px;bottom:22px}.pn .lb{display:none}.wm{display:none}.orb{opacity:.4!important}}
+@keyframes rot{0%{opacity:0;translate:0 12px}3%,17%{opacity:1;translate:0 0}20%,100%{opacity:0;translate:0 -12px}}
+@media (max-width:760px){.mcar{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-left:-22px;margin-right:-22px;padding:4px 22px 10px!important;scrollbar-width:none;align-items:stretch!important}.mcar::-webkit-scrollbar{display:none}.mcar>*{flex:0 0 84%;scroll-snap-align:center;min-width:0}.mcar.half>*{flex-basis:70%}.mfirst{order:-1}.mhide{display:none!important}.estl{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:8px 18px!important;column-gap:16px!important}.estr{padding:18px 0!important;gap:12px!important;flex-direction:column;align-items:flex-start!important}.estr>span{width:44px!important;height:44px!important;border-radius:13px!important}.estr .et{font-size:16px!important;line-height:1.1!important;word-break:break-word}.mban{height:190px!important}.mph{min-height:330px!important}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pn,.pn.on,.pnw:hover .pn:hover,.pnw:hover .pn.on:not(:hover){height:380px}.mpad{padding:26px 22px!important}}
+@media (max-width:760px){.mnav{flex-wrap:nowrap!important;gap:10px!important}.mnav>a:first-child{display:none!important}.hov{background:linear-gradient(0deg,#09090A 18%,rgba(9,9,10,.82) 55%,rgba(9,9,10,.55))!important}.mhero{min-height:0!important}.mhp{display:none!important}.mgbtn{padding:20px 22px!important}.mgbtn>span:last-child{display:none!important}.mgbtn .gt{font-size:24px!important}}
+@media (max-width:760px){body{font-size:16px}.mtop{flex-wrap:nowrap!important;gap:10px!important}.mtop a,.mtop span{white-space:nowrap}.mtop .gbtn{padding:10px 16px!important}.mtop img{height:24px!important}.eyebrow{font-size:12px!important;letter-spacing:2.5px!important}.mcar>*{flex-basis:86%}.pn,.pn.on,.pnw:hover .pn:hover,.pnw:hover .pn.on:not(:hover){height:440px}.pn .tx p{font-size:16px!important}.mpad{padding:30px 24px!important}}
+@media (min-width:761px) and (max-width:1100px){.estl{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pnw{height:460px}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+<style>html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{overflow-x:hidden}</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/template" id="tpl"><div style="font-family:Inter,system-ui,sans-serif;color:#F5F5F4;background:#09090A;overflow:hidden">
+<sc-if value="{{introOn}}" hint-placeholder-val="{{ false }}">
+<div style="{{introStyle}}">
+<video src="assets/intro.mp4" autoplay="" muted="" playsInline="" onEnded="{{endIntro}}" style="width:min(100%,1100px);height:auto"></video>
+<button type="button" onClick="{{endIntro}}" style="position:absolute;right:28px;bottom:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;font-weight:600;letter-spacing:1px;padding:12px 20px;border-radius:999px">PULAR</button>
+</div>
+</sc-if>
+<header style="position:sticky;top:0;z-index:40;background:rgba(9,9,10,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)">
+<nav class="mtop" style="max-width:1240px;margin:0 auto;padding:9px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<a href="#inicio" style="display:flex;align-items:center;gap:12px">
+<img src="assets/logo-white.png" alt="" style="height:28px;width:auto;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))">
+<span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:22px;letter-spacing:2px">FIT CLUB</span><span style="font-size:9px;letter-spacing:4px;color:#8E8E93;margin-top:3px">VERA CRUZ · BA</span></span>
+</a>
+<div class="mnav" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px">
+<a href="#localizacao" class="glass" style="display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:1.5px"><span style="{{dot}}"></span>{{statusShort}} · {{clockShort}}</a>
+<a href="https://www.instagram.com/fitclubvc/" aria-label="Instagram da Fit Club" style="display:flex"><img src="assets/instagram.png" alt="" style="width:30px;height:30px"></a>
+<a href="matricula.html" class="gbtn" style="font-weight:700;padding:10px 20px;border-radius:999px;font-size:14px">Matricule-se</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="inicio" class="mhero" style="position:relative;min-height:min(640px,88vh);display:flex;align-items:center;overflow:hidden;background:#09090A">
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none">
+<img class="ph" src="assets/hero.webp" alt="" style="object-position:70% center">
+<div class="hov" style="position:absolute;inset:0;background:linear-gradient(90deg,#09090A 0%,rgba(9,9,10,.92) 30%,rgba(9,9,10,.45) 62%,rgba(9,9,10,.15) 100%)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(0deg,#09090A,transparent)"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(180deg,rgba(9,9,10,.8),transparent)"></div>
+<div class="orb" style="width:560px;height:560px;top:-120px;left:-160px;opacity:.7;animation:drift 14s ease-in-out infinite"></div>
+<span class="led" style="width:420px;top:70px;left:-80px;transform:rotate(-12deg);opacity:.8"></span>
+</div>
+<div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,8.5vw,110px) 22px 80px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:24px">
+<a href="#avaliacoes" class="in" style="animation-delay:150ms;display:flex;align-items:center;gap:10px;font-size:14px;color:#C7C7CC"><span style="letter-spacing:2px;color:#fff">★★★★★</span><b style="color:#fff">5,0</b> no Google</a>
+<h1 class="in" style="animation-delay:290ms;font-size:clamp(44px,7.6vw,120px);line-height:.86;max-width:760px"><span class="silver">Movimente-se</span><br><span class="serif" style="font-size:.55em;color:#E5E5EA">com a</span> <span class="outline" style="-webkit-text-stroke:1.5px rgba(255,255,255,.85)">Fit Club</span></h1>
+<p class="in" style="animation-delay:430ms;font-size:19px;line-height:1.65;color:#C7C7CC;max-width:500px;font-weight:300">Conceito inovador em um ambiente único para você treinar. Duas unidades em Mar Grande e na Coroa, um só plano e nenhum limite de acesso.</p>
+<div class="in" style="animation-delay:570ms;display:flex;flex-wrap:wrap;gap:12px">
+<a href="matricula.html" class="gbtn" style="font-weight:700;font-size:16px;padding:19px 32px;border-radius:999px">Quero me matricular →</a>
+<a href="#planos" class="glass rv" style="font-weight:600;font-size:16px;padding:19px 30px;border-radius:999px">Conhecer os planos</a>
+</div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div style="overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#09090A,#141416 50%,#09090A);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)">
+<div style="display:flex;width:max-content;animation:mq 60s linear infinite;font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:34px;text-transform:uppercase;padding:24px 0">
+<div style="display:flex;align-items:center;flex:none"><span class="silver">Sem taxa de matrícula</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Sem fidelidade</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Treine nas duas unidades</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Aulas coletivas livres</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Sem limite de acesso</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Vista pro mar</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Sem taxa de matrícula</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Sem fidelidade</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Treine nas duas unidades</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Aulas coletivas livres</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Sem limite de acesso</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Vista pro mar</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Sem taxa de matrícula</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Sem fidelidade</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Treine nas duas unidades</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Aulas coletivas livres</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Sem limite de acesso</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Vista pro mar</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg></div>
+<div style="display:flex;align-items:center;flex:none"><span class="silver">Sem taxa de matrícula</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Sem fidelidade</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Treine nas duas unidades</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Aulas coletivas livres</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Sem limite de acesso</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Vista pro mar</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Sem taxa de matrícula</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Sem fidelidade</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Treine nas duas unidades</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Aulas coletivas livres</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Sem limite de acesso</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Vista pro mar</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Sem taxa de matrícula</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Sem fidelidade</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Treine nas duas unidades</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Aulas coletivas livres</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="silver">Sem limite de acesso</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg><span class="outline">Vista pro mar</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin:0 28px;flex:none"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff" opacity=".55"></path></svg></div>
+</div>
+</div>
+
+
+<!-- COMUNIDADE -->
+<section style="max-width:1240px;margin:0 auto;padding:clamp(44px,8.5vw,110px) 22px 0">
+<div class="pnw">
+<figure class="pn on rv" tabindex="0">
+<img class="ph" src="assets/cordas.webp" alt="Aluno nas cordas navais" style="object-position:center 30%">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,10,.92) 0%,rgba(9,9,10,.25) 55%,rgba(9,9,10,.1))"></div>
+<span class="lb">CONDICIONAMENTO</span>
+<figcaption class="tx"><span class="eyebrow" style="color:#E5E5EA">CONDICIONAMENTO</span><div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:clamp(30px,3.2vw,48px);text-transform:uppercase;line-height:.95;margin-top:10px">Fôlego de<br><span class="serif" style="font-size:.9em">sobra</span></div><p style="font-size:15px;color:#C7C7CC;margin-top:10px;max-width:360px">Cordas, circuitos e intensidade lá em cima.</p></figcaption>
+</figure>
+<figure class="pn rv" tabindex="0">
+<img class="ph" src="assets/intenso.webp" alt="Alunos treinando juntos na Fit Club" style="object-position:center 30%">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,10,.92) 0%,rgba(9,9,10,.25) 55%,rgba(9,9,10,.1))"></div>
+<span class="lb">COMUNIDADE</span>
+<figcaption class="tx"><span class="eyebrow" style="color:#E5E5EA">COMUNIDADE</span><div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:clamp(30px,3.2vw,48px);text-transform:uppercase;line-height:.95;margin-top:10px">Você é quem faz essa<br><span class="serif" style="font-size:.9em">comunidade acontecer</span></div><p style="font-size:15px;color:#C7C7CC;margin-top:10px;max-width:360px">Gente de todas as idades treinando junto, todos os dias.</p></figcaption>
+</figure>
+<figure class="pn rv" tabindex="0">
+<img class="ph" src="assets/halter.webp" alt="Aluno treinando com halter" style="object-position:center 30%">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,10,.92) 0%,rgba(9,9,10,.25) 55%,rgba(9,9,10,.1))"></div>
+<span class="lb">MUSCULAÇÃO</span>
+<figcaption class="tx"><span class="eyebrow" style="color:#E5E5EA">MUSCULAÇÃO</span><div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:clamp(30px,3.2vw,48px);text-transform:uppercase;line-height:.95;margin-top:10px">Evolução<br><span class="serif" style="font-size:.9em">de verdade</span></div><p style="font-size:15px;color:#C7C7CC;margin-top:10px;max-width:360px">Equipamentos novos e professores atenciosos.</p></figcaption>
+</figure>
+<figure class="pn rv" tabindex="0">
+<img class="ph" src="assets/kettle.webp" alt="Aluna treinando com kettlebell" style="object-position:center 30%">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,10,.92) 0%,rgba(9,9,10,.25) 55%,rgba(9,9,10,.1))"></div>
+<span class="lb">FUNCIONAL</span>
+<figcaption class="tx"><span class="eyebrow" style="color:#E5E5EA">FUNCIONAL</span><div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:clamp(30px,3.2vw,48px);text-transform:uppercase;line-height:.95;margin-top:10px">Força com<br><span class="serif" style="font-size:.9em">propósito</span></div><p style="font-size:15px;color:#C7C7CC;margin-top:10px;max-width:360px">Kettlebell, peso do corpo e muita energia.</p></figcaption>
+</figure>
+<figure class="pn rv" tabindex="0">
+<img class="ph" src="assets/forca.webp" alt="Aluna fazendo agachamento com kettlebell" style="object-position:center 30%">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,10,.92) 0%,rgba(9,9,10,.25) 55%,rgba(9,9,10,.1))"></div>
+<span class="lb">FORÇA</span>
+<figcaption class="tx"><span class="eyebrow" style="color:#E5E5EA">FORÇA</span><div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:clamp(30px,3.2vw,48px);text-transform:uppercase;line-height:.95;margin-top:10px">Nunca é<br><span class="serif" style="font-size:.9em">tarde</span></div><p style="font-size:15px;color:#C7C7CC;margin-top:10px;max-width:360px">Treino adaptado para cada fase da vida.</p></figcaption>
+</figure>
+</div>
+</section>
+
+
+<div id="unidades" style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,10vw,130px) 22px 50px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
+<div aria-hidden="true" class="orb" style="width:520px;height:320px;top:60px;left:50%;margin-left:-260px;opacity:.8"></div>
+<span aria-hidden="true" class="wm" style="top:70px;font-size:clamp(90px,22vw,330px)">Unidades</span>
+<span class="eyebrow" style="position:relative">Nossas unidades</span>
+<h2 class="rv" style="position:relative;font-size:clamp(38px,8vw,116px);line-height:.86"><span class="silver">Dois endereços</span><br><span class="serif" style="color:#C7C7CC;font-size:.6em">uma só comunidade</span></h2>
+<p class="mhp" style="position:relative;color:#A1A1A6;font-size:17px;max-width:520px;font-weight:300;line-height:1.6">Mar Grande, com vista total pro mar, e Coroa, nossa unidade mais nova. Com o Fit Prime você treina nas duas.</p>
+</div>
+
+
+
+<section style="max-width:1240px;margin:0 auto;padding:40px 22px 120px">
+<div class="mcar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px">
+<sc-for list="{{units}}" as="u" hint-placeholder-count="2">
+<article class="rv" style="border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#141416,#0D0D0F);box-shadow:0 40px 80px -40px #000;display:flex;flex-direction:column">
+<div style="position:relative;aspect-ratio:16/10;overflow:hidden">
+<img class="ph" src="{{u.img}}" alt="Unidade {{u.name}}">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,#141416 0%,rgba(20,20,22,0) 45%)"></div>
+<span style="position:absolute;top:18px;left:18px;font-size:11px;font-weight:700;letter-spacing:2px;background:#fff;color:#09090A;padding:7px 12px;border-radius:999px">{{u.tag}}</span>
+</div>
+<div style="padding:4px 26px 26px;display:flex;flex-direction:column;gap:18px;flex:1">
+<div><div style="font-size:11px;letter-spacing:3px;color:#8E8E93;font-weight:600">FIT CLUB UNIDADE</div><div class="serif" style="font-size:clamp(34px,4vw,46px);line-height:1.05;margin-top:4px">{{u.name}}</div></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:14px;line-height:1.55;color:#E5E5EA;padding:16px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)">
+<div><div style="font-size:11px;letter-spacing:2px;color:#8E8E93;margin-bottom:6px">ENDEREÇO</div>{{u.addr}}</div>
+<div><div style="font-size:11px;letter-spacing:2px;color:#8E8E93;margin-bottom:6px">HORÁRIOS</div>Seg–Sex 05h–22h<br>Sáb 06h–12h<br>Dom 08h–12h</div>
+</div>
+<div class="mhide" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{u.feats}}" as="f" hint-placeholder-count="3"><span style="font-size:12px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#C7C7CC">{{f}}</span></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto">
+<a class="gbtn" href="{{u.wa}}" style="flex:1 1 180px;text-align:center;font-weight:700;padding:15px;border-radius:999px;font-size:15px">WhatsApp {{u.phone}}</a>
+<a href="#localizacao" class="glass rv" style="flex:1 1 120px;text-align:center;font-weight:600;padding:15px;border-radius:999px;font-size:15px">Como chegar</a>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+
+<section id="estrutura" style="position:relative;background:linear-gradient(180deg,#09090A 0,rgba(9,9,10,0) 160px,rgba(9,9,10,0) calc(100% - 160px),#09090A 100%),radial-gradient(900px 480px at 80% 30%,#1E1E21,#0D0D0F 60%,#09090A)">
+<div aria-hidden="true" class="orb" style="width:560px;height:460px;bottom:40px;left:-160px;opacity:.6"></div>
+<div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,9vw,120px) 22px">
+<div style="display:flex;flex-direction:column;gap:16px;margin-bottom:48px"><span class="eyebrow rv">Estrutura</span><h2 class="rv" style="font-size:clamp(36px,7vw,100px);line-height:.86"><span class="silver">Feita pra</span> <span class="serif" style="font-size:.75em;color:#C7C7CC">você treinar bem</span></h2></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+<figure class="rv mph" style="position:relative;margin:0;flex:1 1 400px;min-height:clamp(420px,48vw,560px);border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px -40px #000">
+<img class="ph" src="assets/coroa.webp" alt="Sala de musculação com equipamentos novos" style="object-position:20% center">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,10,.95) 0%,rgba(9,9,10,.35) 50%,rgba(9,9,10,.1))"></div>
+<figcaption class="glass rv" style="position:absolute;left:22px;right:22px;bottom:22px;border-radius:22px;padding:22px 24px;display:grid">
+<sc-for list="{{rotReviews}}" as="r" hint-placeholder-count="5">
+<div style="{{r.anim}}">
+<span style="letter-spacing:2px;font-size:13px">★★★★★</span>
+<span style="font-size:20px;line-height:1.4;font-weight:300">“{{r.text}}”</span>
+<span style="font-size:13px;color:#A1A1A6">{{r.n}} · avaliação no Google</span>
+</div>
+</sc-for>
+</figcaption>
+</figure>
+<div class="glass rv estl" style="flex:1.3 1 480px;border-radius:30px;padding:10px 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));column-gap:28px">
+<sc-for list="{{amen}}" as="a" hint-placeholder-count="8">
+<div class="estr" style="display:flex;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+<span style="flex:none;width:52px;height:52px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.icon}}"></path></svg></span>
+<div><div class="et" style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:22px;text-transform:uppercase;line-height:1">{{a.t}}</div><div class="mhide" style="font-size:13px;color:#A1A1A6;margin-top:6px;line-height:1.45">{{a.d}}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="margin-top:16px">
+<a href="https://search.google.com/local/writereview?placeid=ChIJR1un3G4HFgcRQXPiu081Yec" class="gbtn mgbtn" style="width:100%;box-sizing:border-box;border-radius:26px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+<span style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+<span class="gt" style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:clamp(30px,3.4vw,44px);text-transform:uppercase;line-height:1">Avaliar no Google</span>
+<span style="display:flex;align-items:center;gap:10px;font-size:15px;color:#3A3A3C"><span style="letter-spacing:3px;color:#09090A;font-size:18px">★★★★★</span><b style="color:#09090A">5,0</b> · 14 avaliações</span>
+</span>
+<span style="flex:none;width:54px;height:54px;border-radius:50%;background:#09090A;color:#fff;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>
+</a>
+<a href="https://search.google.com/local/reviews?placeid=ChIJR1un3G4HFgcRQXPiu081Yec" style="display:block;text-align:center;margin-top:16px;font-size:14px;color:#A1A1A6;text-decoration:underline;text-underline-offset:4px">Ver todas as avaliações no Google</a>
+</div>
+</div>
+</section>
+
+<div id="planos" style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,10vw,130px) 22px 50px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
+<div aria-hidden="true" class="orb" style="width:520px;height:320px;top:60px;left:50%;margin-left:-260px;opacity:.8"></div>
+<span aria-hidden="true" class="wm" style="top:70px;font-size:clamp(90px,22vw,330px)">Planos</span>
+<span class="eyebrow" style="position:relative">Conheça nossos</span>
+<h2 class="rv" style="position:relative;font-size:clamp(38px,8vw,116px);line-height:.86"><span class="silver">Planos</span><br><span class="serif" style="color:#C7C7CC;font-size:.6em">sem taxa, sem fidelidade</span></h2>
+<p class="mhp" style="position:relative;color:#A1A1A6;font-size:17px;max-width:520px;font-weight:300;line-height:1.6">Escolha o plano que combina com sua rotina. A matrícula leva um minuto e você começa no mesmo dia.</p>
+</div>
+
+
+
+<section style="max-width:1240px;margin:0 auto;padding:40px 22px 120px">
+<div class="mcar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px;align-items:center">
+<div class="glass rv" style="border-radius:30px;padding:38px;display:flex;flex-direction:column;gap:24px">
+<span class="eyebrow rv">Compromisso 12 meses</span>
+<h3 style="font-size:44px;line-height:.95">Plano Anual</h3>
+<div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;flex-wrap:wrap"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:52px">[R$ —]</span><span style="color:#8E8E93">/mês</span></div>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:15px;color:#C7C7CC;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)">
+<span>— Melhor valor mensal</span><span>— Musculação, cardio e aulas</span><span>— Parcelado no cartão</span>
+</div>
+<a href="matricula.html" class="glass rv" style="text-align:center;font-weight:700;padding:17px;border-radius:999px">Quero o Anual</a>
+</div>
+<div class="mfirst" style="position:relative;border-radius:32px;padding:1.5px;background:linear-gradient(160deg,#FFFFFF,#5A5A5E 40%,#FFFFFF 100%);box-shadow:0 30px 90px -20px rgba(255,255,255,.25)">
+<div class="mpad" style="border-radius:31px;padding:44px 38px;background:linear-gradient(180deg,#1B1B1E,#0D0D0F);display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow" style="color:#fff">Assinatura</span><span style="font-size:11px;font-weight:700;letter-spacing:1.5px;background:#fff;color:#09090A;padding:7px 12px;border-radius:999px">MAIS ESCOLHIDO</span></div>
+<h3 style="font-size:64px;line-height:.9" class="silver">Fit Prime</h3>
+<div style="display:flex;align-items:baseline;gap:6px;white-space:nowrap;flex-wrap:wrap"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:64px">R$ 184</span><span style="color:#8E8E93">/mês</span></div>
+<div style="display:flex;flex-direction:column;gap:13px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)">
+<sc-for list="{{prime}}" as="it" hint-placeholder-count="7">
+<span style="display:flex;gap:12px;align-items:center;font-size:15px;color:#E5E5EA"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#09090A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg></span>{{it}}</span>
+</sc-for>
+</div>
+<a class="gbtn" href="matricula.html" style="text-align:center;font-weight:700;padding:18px;border-radius:999px">Assinar o Fit Prime</a>
+</div>
+</div>
+<div class="glass rv" style="border-radius:30px;padding:38px;display:flex;flex-direction:column;gap:24px">
+<span class="eyebrow rv">Benefício da empresa</span>
+<h3 style="font-size:44px;line-height:.95">Wellhub &amp;<br>TotalPass</h3>
+<p style="font-size:15px;line-height:1.65;color:#A1A1A6;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)">A Fit Club é parceira dos dois apps. Faça o check-in e treine em qualquer unidade com o benefício da sua empresa.</p>
+<a href="#unidades" class="glass rv" style="text-align:center;font-weight:700;padding:17px;border-radius:999px">Ver unidades</a>
+</div>
+</div>
+</section>
+
+
+<div id="aulas" style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(44px,10vw,130px) 22px 50px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
+<div aria-hidden="true" class="orb" style="width:520px;height:320px;top:60px;left:50%;margin-left:-260px;opacity:.8"></div>
+<span aria-hidden="true" class="wm" style="top:70px;font-size:clamp(90px,22vw,330px)">Aulas</span>
+<span class="eyebrow" style="position:relative">Aulas coletivas</span>
+<h2 class="rv" style="position:relative;font-size:clamp(38px,8vw,116px);line-height:.86"><span class="silver">Grade da semana</span><br><span class="serif" style="color:#C7C7CC;font-size:.6em">unidade Mar Grande</span></h2>
+<p class="mhp" style="position:relative;color:#A1A1A6;font-size:17px;max-width:520px;font-weight:300;line-height:1.6">Aulas livres para alunos Fit Prime, com turmas kids de funcional e muay thai.</p>
+</div>
+
+<section style="max-width:1240px;margin:0 auto;padding:0 22px 130px">
+<figure class="rv mban" style="position:relative;margin:0 0 34px;height:360px;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px -40px rgba(0,0,0,1)">
+<img class="ph" src="assets/grupo.webp" alt="Aula coletiva de kettlebell com professor" style="object-position:center 35%">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,10,.9) 0%,rgba(9,9,10,.4) 50%,transparent),linear-gradient(0deg,rgba(9,9,10,.6),transparent 50%)"></div>
+<figcaption style="position:absolute;left:36px;bottom:34px;max-width:440px"><div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:clamp(32px,3.4vw,48px);text-transform:uppercase;line-height:.95">Aulas coletivas <span class="serif" style="font-size:.9em">livres</span></div><p class="mhide" style="font-size:15px;color:#C7C7CC;margin-top:10px">Incluídas no Fit Prime. É só chegar e treinar com a turma.</p></figcaption>
+</figure>
+<div style="display:flex;justify-content:center;gap:8px;margin-bottom:30px;flex-wrap:wrap">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button></sc-for>
+</div>
+<div class="mcar half" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+<div style="{{d.card}}">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)">
+<span class="silver" style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:34px;text-transform:uppercase;line-height:1">{{d.n}}</span>
+<span style="font-size:12px;color:#8E8E93">{{d.k}}</span>
+</div>
+<sc-if value="{{d.empty}}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#48484A;padding:12px 0">Sem aulas</span></sc-if>
+<sc-for list="{{d.c}}" as="c" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.08)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:22px;color:#fff">{{c.h}}</span>
+<sc-if value="{{c.kids}}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;letter-spacing:1.5px;background:#fff;color:#09090A;padding:4px 8px;border-radius:999px">KIDS</span></sc-if>
+</div>
+<span style="font-size:15px;color:#C7C7CC">{{c.t}}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div class="glass rv" style="margin-top:28px;border-radius:24px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center">
+<div style="display:flex;gap:14px;align-items:center"><span style="flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090A" stroke-width="2.2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"></path></svg></span><span style="font-size:15px;color:#E5E5EA">Musculação e cardio liberados em todo o horário de funcionamento.</span></div>
+<a class="gbtn" href="matricula.html" style="font-weight:700;padding:15px 24px;border-radius:999px;font-size:15px">Quero treinar na Fit Club →</a>
+</div>
+</section>
+
+<section id="localizacao" style="position:relative;max-width:1240px;margin:0 auto;padding:40px 22px 40px">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:44px"><span class="eyebrow rv">Localização</span><h2 class="rv" style="font-size:clamp(38px,8vw,116px);line-height:.86"><span class="silver">Como chegar</span></h2></div>
+<div class="glass rv" style="margin:0 auto 34px;width:max-content;max-width:100%;box-sizing:border-box;border-radius:24px;padding:18px 22px 18px 18px;display:flex;align-items:center;gap:18px">
+<svg aria-hidden="true" width="74" height="74" viewBox="0 0 100 100" style="flex:none">
+<circle cx="50" cy="50" r="47" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"></circle>
+<g stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"><path d="M50 8v7M50 85v7M8 50h7M85 50h7"></path></g>
+<line x1="50" y1="50" x2="50" y2="27" stroke="#fff" stroke-width="4" stroke-linecap="round" style="{{hourHand}}"></line>
+<line x1="50" y1="50" x2="50" y2="17" stroke="#C7C7CC" stroke-width="2.5" stroke-linecap="round" style="{{minHand}}"></line>
+<line x1="50" y1="56" x2="50" y2="13" stroke="#fff" stroke-width="1" stroke-linecap="round" style="{{secHand}}"></line>
+<circle cx="50" cy="50" r="3.5" fill="#fff"></circle>
+</svg>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:2.5px"><span style="{{dot}}"></span>{{status}}</span>
+<span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:38px;line-height:1;letter-spacing:1px">{{clock}}</span>
+<span style="font-size:13px;color:#A1A1A6">{{statusSub}}</span>
+</div>
+</div>
+<div class="mcar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px">
+<sc-for list="{{maps}}" as="mp" hint-placeholder-count="2">
+<article class="glass rv" style="border-radius:30px;overflow:hidden;display:flex;flex-direction:column">
+<a href="{{mp.gmaps}}" aria-label="Abrir {{mp.name}} no Google Maps" style="position:relative;display:block;height:300px;overflow:hidden">
+<img src="{{mp.img}}" alt="Mapa da unidade {{mp.name}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15)">
+<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 20%,rgba(9,9,10,.75) 85%)"></div>
+<span style="position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)"></span>
+<span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center">
+<span style="background:#fff;color:#09090A;font-size:12px;font-weight:800;letter-spacing:1px;padding:8px 12px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);white-space:nowrap">FIT CLUB · {{mp.short}}</span>
+<span style="width:2px;height:16px;background:#fff"></span>
+<span style="width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 0 20px #fff"></span>
+</span>
+<span style="position:absolute;right:12px;bottom:10px;font-size:10px;color:#8E8E93">© OpenStreetMap</span>
+</a>
+<div style="padding:24px 26px 26px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+<div><div class="serif" style="font-size:34px;line-height:1">{{mp.name}}</div><div style="font-size:14px;color:#A1A1A6;margin-top:8px">{{mp.addr}}</div></div>
+<span style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1.5px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14)"><span style="{{dot}}"></span>{{statusShort}}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a href="{{mp.gmaps}}" class="gbtn" style="flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;padding:15px;border-radius:999px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Google Maps</a>
+<a href="{{mp.waze}}" class="glass rv" style="flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;padding:15px;border-radius:999px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 15.5A8 8 0 1 1 19 12c0 2.5-1.6 4.3-3.5 5H9.6M7 19a1.5 1.5 0 1 0 0 .01M17 19a1.5 1.5 0 1 0 0 .01M10 10h.01M15 10h.01M10 13.5c1.2 1 2.8 1 4 0"></path></svg>Waze</a>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="avaliacoes" style="position:relative;max-width:900px;margin:0 auto;padding:clamp(44px,8.5vw,110px) 22px 0">
+<div aria-hidden="true" class="orb" style="width:700px;height:500px;top:60px;left:50%;margin-left:-350px;opacity:.6"></div>
+<div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:28px"><span class="eyebrow rv">Ficou com alguma dúvida?</span><h2 class="rv" style="font-size:clamp(34px,6vw,80px);line-height:.88"><span class="silver">Saiba mais</span> <span class="serif" style="color:#C7C7CC;font-size:.8em">sobre a Fit Club</span></h2></div>
+
+</section>
+
+<section id="duvidas" style="max-width:900px;margin:0 auto;padding:12px 22px 130px">
+<button type="button" onClick="{{toggleFaq}}" aria-expanded="{{faqOpen}}" class="glass rv" style="width:100%;border-radius:24px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#F5F5F4;text-align:left">
+<span style="display:flex;flex-direction:column;gap:6px"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:34px;text-transform:uppercase;line-height:1">Dúvidas frequentes</span><span style="font-size:14px;color:#8E8E93">{{faqHint}}</span></span>
+<span style="flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:#09090A;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500">{{faqIcon}}</span>
+</button>
+<sc-if value="{{faqOpen}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="5">
+<details class="glass rv" style="border-radius:18px;padding:20px 24px">
+<summary style="display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:17px;font-weight:600">{{f.q}}<span style="flex:none;color:#8E8E93;font-size:20px">+</span></summary>
+<p style="color:#A1A1A6;font-size:15px;line-height:1.65;margin-top:12px">{{f.a}}</p>
+</details>
+</sc-for>
+</div>
+</sc-if>
+</section>
+
+<footer style="position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#F5F5F4;background:linear-gradient(180deg,#09090A 0,rgba(9,9,10,0) 220px),radial-gradient(900px 420px at 50% 100%,#242427,#09090A 70%)">
+<div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(56px,9vw,100px) 22px 30px">
+<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px;padding-bottom:clamp(40px,6vw,72px)">
+<h2 class="rv" style="margin:0;font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;text-transform:uppercase;letter-spacing:-.5px;font-size:clamp(34px,7vw,100px);line-height:.86"><span style="background:linear-gradient(180deg,#FFFFFF 0%,#D9D9DC 45%,#8E8E93 100%);-webkit-background-clip:text;background-clip:text;color:transparent">Seu próximo treino</span><br><span style="font-family:Inter,sans-serif;font-weight:300;font-weight:400;text-transform:none;font-stretch:100%;letter-spacing:0;font-size:.7em;color:#C7C7CC">é na Fit Club</span></h2>
+<a class="gbtn" href="matricula.html" style="font-weight:700;font-size:17px;padding:20px 34px;border-radius:999px;text-decoration:none">Fazer minha matrícula →</a>
+</div>
+<div class="fcols" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:28px;padding:44px 0;border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent) 1;font-size:14px;line-height:1.75;color:#8E8E93">
+<div style="display:flex;flex-direction:column"><span style="color:#fff;font-weight:600">Navegue</span><a href="#inicio" style="color:inherit;text-decoration:none">Início</a><a href="#unidades" style="color:inherit;text-decoration:none">Unidades</a><a href="#planos" style="color:inherit;text-decoration:none">Planos</a><a href="#aulas" style="color:inherit;text-decoration:none">Aulas</a></div>
+<div><div style="color:#fff;font-weight:600">Mar Grande</div>Av. Beira Mar, 4562 – 2º andar<br>(71) 99702-7624</div>
+<div><div style="color:#fff;font-weight:600">Coroa</div>Rod. BA-001, 8595<br>(71) 99936-1762</div>
+<div><div style="color:#fff;font-weight:600">Horários</div>Seg–Sex 05h–22h<br>Sáb 06h–12h · Dom 08h–12h</div>
+<div><div style="color:#fff;font-weight:600">Siga</div><a href="https://www.instagram.com/fitclubvc/" style="display:inline-flex;align-items:center;gap:10px;color:#fff;margin-top:6px"><img src="assets/instagram.png" alt="" style="width:34px;height:34px">@fitclubvc</a></div>
+</div>
+<div style="position:relative;padding-top:40px">
+<div aria-hidden="true" style="position:absolute;left:50%;top:40px;width:70%;transform:translateX(-50%);height:2px;background:linear-gradient(90deg,transparent,#fff 50%,transparent);box-shadow:0 0 22px 3px rgba(255,255,255,.45)"></div>
+<div aria-hidden="true" style="position:absolute;left:50%;top:0;width:60%;height:200px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent);pointer-events:none"></div>
+<div aria-hidden="true" style="position:relative;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:clamp(90px,21vw,300px);line-height:.82;letter-spacing:-2px;text-align:center;padding-top:34px;background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.14) 55%,rgba(255,255,255,0) 100%);-webkit-background-clip:text;background-clip:text;color:transparent">FIT CLUB</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding-top:28px;margin-top:-10px;font-size:12px;color:#636366;letter-spacing:1px">
+<span>© 2026 FIT CLUB VERA CRUZ</span>
+<span style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#09090A" stroke-width="2.4" stroke-linejoin="round"><path d="M3 5h5l4 9 6-9h3l-9 14z"></path></svg></span>MOVIMENTE-SE COM A FIT CLUB</span>
+<span>MAR GRANDE · COROA</span>
+</div>
+</div>
+</footer>
+</div></script>
+<script src="assets/morphdom.min.js"></script>
+<script src="assets/runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { faqOpen: false, revOpen: false, filter: 'Todas', intro: 'play', now: Date.now() }; }
+  componentDidMount() { this._t = setTimeout(() => this.endIntro(), 3500); this._iv = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._t2); clearInterval(this._iv); }
+  bahia() {
+    const parts = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bahia', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date(this.state.now)).forEach((p) => { parts[p.type] = p.value; });
+    const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
+    return { wd, h: Number(parts.hour) % 24, m: Number(parts.minute), s: Number(parts.second) };
+  }
+  endIntro() { if (this.state.intro !== 'play') return; this.setState({ intro: 'fade' }); this._t2 = setTimeout(() => this.setState({ intro: 'off' }), 800); }
+  renderVals() {
+    const st = this.state;
+    const week = [
+      ['Seg', [['16h · 17h', 'Funcional Kids', 1], ['18h', 'Muay Thai'], ['19h', 'Fit Dance']]],
+      ['Ter', [['16h', 'Muay Thai Kids', 1], ['19h', 'Funcional']]],
+      ['Qua', [['07h', 'Muay Thai'], ['18h', 'Boxe'], ['19h', 'Fit Dance']]],
+      ['Qui', [['06h', 'Funcional'], ['16h · 17h', 'Funcional Kids', 1], ['19h', 'Ritbox']]],
+      ['Sex', [['06h', 'Boxe']]],
+      ['Sáb', [['07h', 'Muay Thai']]]
+    ];
+    const t = this.bahia();
+    const HRS = { 0: [8, 12], 1: [5, 22], 2: [5, 22], 3: [5, 22], 4: [5, 22], 5: [5, 22], 6: [6, 12] };
+    const DN = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    const pad = (n) => String(n).padStart(2, '0');
+    const cur = t.h * 60 + t.m;
+    const [o, c] = HRS[t.wd];
+    const isOpen = cur >= o * 60 && cur < c * 60;
+    const dur = (x) => (x >= 60 ? Math.floor(x / 60) + 'h ' : '') + pad(x % 60) + 'min';
+    let sub;
+    if (isOpen) sub = 'Fecha às ' + c + 'h · faltam ' + dur(c * 60 - cur);
+    else if (cur < o * 60) sub = 'Abre hoje às ' + pad(o) + 'h · em ' + dur(o * 60 - cur);
+    else { const nd = (t.wd + 1) % 7; sub = 'Abre amanhã (' + DN[nd] + ') às ' + pad(HRS[nd][0]) + 'h'; }
+    const dot = 'flex:none;width:9px;height:9px;border-radius:50%;' + (isOpen ? 'background:#4ADE80;animation:pulse 2s infinite' : 'background:transparent;border:1.5px solid #8E8E93');
+    const rot = (deg) => 'transform:rotate(' + deg + 'deg);transform-origin:50px 50px';
+    const keep = (k) => st.filter === 'Todas' || (st.filter === 'Kids' ? k : !k);
+    const days = week.map(([n, cls]) => {
+      const c = cls.filter((x) => keep(!!x[2])).map((x) => ({ h: x[0], t: x[1], kids: !!x[2] }));
+      return { n, c, empty: c.length === 0, k: c.length + (c.length === 1 ? ' aula' : ' aulas'),
+        card: 'border-radius:24px;padding:22px;display:flex;flex-direction:column;min-height:250px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));' + (c.length ? '' : 'opacity:.45') };
+    });
+    const pill = (on) => 'font-size:14px;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid ' + (on ? '#fff' : 'rgba(255,255,255,.14)') + ';background:' + (on ? '#fff' : 'rgba(255,255,255,.03)') + ';color:' + (on ? '#09090A' : '#E5E5EA');
+    return {
+      days,
+      filters: ['Todas', 'Adulto', 'Kids'].map((l) => ({ label: l, style: pill(st.filter === l), pick: () => this.setState({ filter: l }) })),
+      rotReviews: [
+        ['Thamires T.', 'Academia super equipada, limpa, com uma vista incrível e profissionais atenciosos.'],
+        ['Daniela B.', 'Academia climatizada bem estruturada! Professores super atenciosos! Nota 10!'],
+        ['Tonny P.', 'Academia com aparelhos novos e ar condicionado.'],
+        ['Nísia M.', 'Ambiente agradável e limpo, professores atencioso e equipe super simpática.'],
+        ['Priscila F.', 'Excelente academia e estrutura. Vale muito a pena.']
+      ].map(([n, text], i) => ({ n, text, anim: 'grid-area:1/1;display:flex;flex-direction:column;gap:10px;opacity:0;animation:rot 25s ' + (i * 5) + 's infinite' })),
+      reviews: [
+        { n: 'Thamires T.', i: 'T', when: 'há 1 ano', size: '19px', span: '', text: 'Passei uma semana treinando na Fit Club, na Bahia, e adorei a experiência! Academia super equipada, limpa, com uma vista incrível e profissionais atenciosos. Destaque para a professora Vitória, que me orientou com treinos excelentes e muito cuidado. Recomendo!' },
+        { n: 'Daniela B.', i: 'D', when: 'há 7 meses', size: '18px', span: '', text: 'Academia climatizada bem estruturada! Professores super atenciosos! Nota 10!' },
+        { n: 'Nísia M.', i: 'N', when: 'há 9 meses', size: '18px', span: '', text: 'Ambiente agradável e limpo, professores atencioso e equipe super simpática.' },
+        { n: 'Tonny P.', i: 'T', when: 'há 3 meses', size: '18px', span: '', text: 'Academia com aparelhos novos e ar condicionado.' },
+        { n: 'Priscila F.', i: 'P', when: 'há 1 ano', size: '18px', span: '', text: 'Excelente academia e estrutura. Vale muito a pena.' }
+      ],
+      clock: pad(t.h) + ':' + pad(t.m) + ':' + pad(t.s),
+      clockShort: pad(t.h) + ':' + pad(t.m),
+      status: isOpen ? 'ABERTA AGORA' : 'FECHADA AGORA',
+      statusShort: isOpen ? 'ABERTA' : 'FECHADA',
+      statusSub: sub,
+      dot,
+      hourHand: rot((t.h % 12) * 30 + t.m * 0.5),
+      minHand: rot(t.m * 6 + t.s * 0.1),
+      secHand: rot(t.s * 6),
+      maps: [
+        { name: 'Mar Grande', short: 'MAR GRANDE', addr: 'Av. Beira Mar, 4562 – 2º andar, Mar Grande', img: 'assets/map-margrande.webp', gmaps: 'https://www.google.com/maps/search/?api=1&query=-12.9610621%2C-38.6060828&query_place_id=ChIJR1un3G4HFgcRQXPiu081Yec', waze: 'https://waze.com/ul?ll=-12.9610621%2C-38.6060828&navigate=yes' },
+        { name: 'Coroa', short: 'COROA', addr: 'Rod. BA-001, 8595 – Coroa', img: 'assets/map-coroa.webp', gmaps: 'https://www.google.com/maps/search/?api=1&query=-13.0002958%2C-38.6413335&query_place_id=ChIJ_QucKwABFgcRk88Ygx7PHMQ', waze: 'https://waze.com/ul?ll=-13.0002958%2C-38.6413335&navigate=yes' }
+      ],
+      introOn: st.intro !== 'off',
+      introStyle: 'position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease, transform .8s ease;' + (st.intro === 'fade' ? 'opacity:0;transform:scale(1.04);pointer-events:none' : 'opacity:1'),
+      endIntro: () => this.endIntro(),
+      revOpen: st.revOpen,
+      revIcon: st.revOpen ? '−' : '+',
+      toggleRev: () => this.setState({ revOpen: !st.revOpen }),
+      faqOpen: st.faqOpen,
+      faqIcon: st.faqOpen ? '−' : '+',
+      faqHint: st.faqOpen ? 'Clique para fechar' : 'Taxa, cobrança, unidades e Wellhub/TotalPass. Clique para ver.',
+      toggleFaq: () => this.setState({ faqOpen: !st.faqOpen }),
+      units: [
+        { tag: 'MATRIZ', name: 'Mar Grande', img: 'assets/margrande.webp', addr: 'Av. Beira Mar, 4562 – 2º andar, Mar Grande, Vera Cruz – BA', feats: ['Vista total pro mar', 'Elevador', 'Grade completa de aulas'], phone: '(71) 99702-7624', wa: 'https://wa.me/5571997027624', map: 'https://www.google.com/maps/search/?api=1&query=Fit+Club+Vera+Cruz&query_place_id=ChIJR1un3G4HFgcRQXPiu081Yec', bg: 'linear-gradient(180deg,#3A3D42 0%,#1C1D20 45%,#09090A 100%)', l1: 'width:300px;top:60px;left:-30px;transform:rotate(-12deg)', l2: 'width:260px;top:110px;right:-20px;transform:rotate(10deg);opacity:.7' },
+        { tag: 'NOVA UNIDADE', name: 'Coroa', img: 'assets/coroa.webp', addr: 'Rod. BA-001, 8595 – Coroa, Vera Cruz – BA', feats: ['Unidade mais nova', 'Musculação', 'Cardio'], phone: '(71) 99936-1762', wa: 'https://wa.me/5571999361762', map: 'https://www.google.com/maps/search/?api=1&query=Fit+Club+VC+Coroa+BA-001+8595+Vera+Cruz', bg: 'linear-gradient(180deg,#2C2C2F 0%,#151517 50%,#09090A 100%)', l1: 'width:340px;top:80px;left:10%;transform:rotate(14deg)', l2: 'width:220px;top:40px;right:6%;transform:rotate(-16deg);opacity:.6' }
+      ],
+      amen: [
+        { n: '01', t: 'Climatizada', d: 'Ar-condicionado em todo o espaço', icon: 'M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9' },
+        { n: '02', t: 'Vista pro mar', d: 'Treino com o horizonte na unidade Mar Grande', icon: 'M7 10a5 5 0 0 1 10 0M2 15c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 20c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0' },
+        { n: '03', t: 'Pesos livres', d: 'Halteres, barras e anilhas à vontade', icon: 'M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12' },
+        { n: '04', t: 'Cardio', d: 'Área completa de aeróbicos', icon: 'M3 12h4l2-5 4 10 2-5h6' },
+        { n: '05', t: 'Bioimpedância', d: 'Acompanhe sua evolução de verdade', icon: 'M4 18a8 8 0 1 1 16 0M12 18l4-6' },
+        { n: '06', t: 'Vestiário', d: 'Chuveiro e armários', icon: 'M5 21V8a4 4 0 0 1 8 0M11 8h6M12 12v1M15 12v1M18 12v1M13 16v1M16 16v1' },
+        { n: '07', t: 'Acessível', d: 'Elevador e espaço adaptado', icon: 'M12 3.5a1.5 1.5 0 1 0 0 .01M7 8h10M12 8v6M9 21l3-7 3 7' },
+        { n: '08', t: 'Estacionamento', d: 'Com vaga acessível', icon: 'M4 4h16v16H4zM10 16V8h3a2.5 2.5 0 0 1 0 5h-3' }
+      ],
+      prime: ['Treine nas duas unidades', 'Sem limite de acesso', 'Aulas coletivas livres', 'Suspensão por licença médica', 'Não compromete o limite do cartão', 'Sem fidelidade', 'Sem taxa de matrícula'],
+      faq: [
+        { q: 'Tem taxa de matrícula?', a: 'Não. No Fit Prime você não paga taxa de matrícula e não tem fidelidade.' },
+        { q: 'Posso treinar nas duas unidades?', a: 'Sim. A assinatura Fit Prime dá acesso a Mar Grande e Coroa, sem limite de acessos.' },
+        { q: 'E se eu precisar parar por um tempo?', a: 'O Fit Prime permite suspender o plano por licença médica.' },
+        { q: 'Como funciona a cobrança do Fit Prime?', a: 'É uma assinatura recorrente no cartão que não compromete o limite: só a mensalidade é cobrada a cada mês.' },
+        { q: 'Vocês aceitam Wellhub e TotalPass?', a: 'Sim, nas duas unidades. Confira no app se o seu plano dá acesso.' },
+        { q: 'Qual o horário de funcionamento?', a: 'Segunda a sexta das 05h às 22h, sábado das 06h às 12h e domingo das 08h às 12h.' }
+      ]
+    };
+  }
+}
+mountPage(Component);
+</script>
+</body>
+</html>

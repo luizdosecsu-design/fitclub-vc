@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fit Club VC — Ficha de matrícula</title>
+<meta name="description" content="Fit Club Vera Cruz: academia em Mar Grande e na Coroa, Ilha de Itaparica. Musculação, funcional, lutas e aulas coletivas. Plano Fit Prime sem taxa de matrícula e sem fidelidade.">
+<meta name="theme-color" content="#09090A">
+<meta property="og:title" content="Fit Club Vera Cruz">
+<meta property="og:description" content="Fit Club Vera Cruz: academia em Mar Grande e na Coroa, Ilha de Itaparica. Musculação, funcional, lutas e aulas coletivas. Plano Fit Prime sem taxa de matrícula e sem fidelidade.">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="icon" type="image/png" href="assets/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#09090A}
+a{color:inherit;text-decoration:none;transition:opacity .2s}a:hover{opacity:.88}
+h1,h2,h3{margin:0;font-family:'Archivo',sans-serif;font-stretch:70%;font-weight:800;text-transform:uppercase;letter-spacing:-.5px}
+p{margin:0}button{font-family:inherit;cursor:pointer;transition:all .15s}
+.silver{background:linear-gradient(180deg,#FFFFFF 0%,#D9D9DC 45%,#8E8E93 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.outline{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.serif{font-family:'Inter',sans-serif;font-style:normal;font-weight:300;text-transform:none;font-stretch:100%;letter-spacing:-.03em}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -28px rgba(0,0,0,.95),0 10px 20px -12px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+a.glass:hover,figure.glass:hover,div.glass:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 40px 80px -30px rgba(0,0,0,1),0 0 40px -10px rgba(255,255,255,.12)}
+.floor{position:absolute;left:-25%;right:-25%;bottom:-40px;height:420px;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(0deg,#000 10%,transparent 85%);mask-image:linear-gradient(0deg,#000 10%,transparent 85%);pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.wm{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.led{position:absolute;height:3px;border-radius:3px;background:#fff;box-shadow:0 0 12px 2px rgba(255,255,255,.9),0 0 48px 10px rgba(255,255,255,.25)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#A1A1A6}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+input,textarea{background:#0F0F11;color:#F5F5F4;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;font:500 16px Inter,sans-serif;outline:none}
+input:focus,textarea:focus{border-color:#fff}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(1.06)}
+.gbtn{background:#fff!important;color:#09090A!important;border:0;box-shadow:0 14px 34px -14px rgba(255,255,255,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.gbtn:hover{transform:translateY(-2px);box-shadow:0 20px 44px -14px rgba(255,255,255,.6);opacity:1}
+.rv{opacity:1}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 75%}}
+@keyframes rv{from{opacity:0;translate:0 44px;scale:.98;filter:blur(3px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+.in{animation:inUp 1.1s cubic-bezier(.16,1,.3,1) both}
+@keyframes inUp{from{opacity:0;translate:0 34px;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+.pnw{display:flex;gap:12px;height:540px}
+.pn{position:relative;flex:1;min-width:0;margin:0;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px -40px #000;transition:flex .7s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.pn.on,.pnw:hover .pn:hover{flex:3.4}.pnw:hover .pn.on:not(:hover){flex:1}
+.pn .tx{position:absolute;left:30px;right:30px;bottom:28px;opacity:0;transform:translateY(18px);transition:opacity .5s .1s,transform .5s .1s}
+.pn.on .tx,.pnw:hover .pn:hover .tx{opacity:1;transform:none}.pnw:hover .pn.on:not(:hover) .tx{opacity:0}
+.pn .lb{position:absolute;left:22px;bottom:28px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;letter-spacing:3px;color:#E5E5EA;transition:opacity .3s}
+.pn.on .lb,.pnw:hover .pn:hover .lb{opacity:0}.pnw:hover .pn.on:not(:hover) .lb{opacity:1}
+@keyframes pnGrow{from{height:110px}to{height:400px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@media (max-width:760px){.pnw{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pnw::-webkit-scrollbar{display:none}.pn,.pn.on,.pnw:hover .pn:hover,.pnw:hover .pn.on:not(:hover){flex:0 0 80%;height:440px;scroll-snap-align:center;animation:none!important;opacity:1!important}.pn .tx,.pnw:hover .pn.on:not(:hover) .tx{opacity:1;transform:none;left:22px;right:22px;bottom:22px}.pn .lb{display:none}.wm{display:none}.orb{opacity:.4!important}}
+@keyframes rot{0%{opacity:0;translate:0 12px}3%,17%{opacity:1;translate:0 0}20%,100%{opacity:0;translate:0 -12px}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+<style>html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{overflow-x:hidden}</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/template" id="tpl"><div style="font-family:Inter,system-ui,sans-serif;color:#F5F5F4;background:#09090A;overflow:hidden">
+<header style="position:sticky;top:0;z-index:40;background:rgba(9,9,10,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)">
+<nav style="max-width:1240px;margin:0 auto;padding:9px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<a href="index.html" style="display:flex;align-items:center;gap:12px">
+<img src="assets/logo-white.png" alt="" style="height:28px;width:auto;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))">
+<span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:Archivo;font-stretch:70%;font-weight:800;font-size:22px;letter-spacing:2px">FIT CLUB</span><span style="font-size:9px;letter-spacing:4px;color:#8E8E93;margin-top:3px">VERA CRUZ · BA</span></span>
+</a>
+<span style="display:flex;align-items:center;gap:14px"><a href="https://www.instagram.com/fitclubvc/" aria-label="Instagram da Fit Club" style="display:flex"><img src="assets/instagram.png" alt="" style="width:30px;height:30px"></a><a href="index.html" class="glass" style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;padding:12px 20px;border-radius:999px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Voltar ao site</a></span>
+</nav>
+</header>
+
+<section style="position:relative;background:radial-gradient(900px 500px at 15% 0%,#26262A,#09090A 65%)">
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"><div class="orb" style="width:640px;height:520px;top:-120px;left:-120px"></div><div class="floor" style="opacity:.5"></div><span class="led" style="width:460px;top:50px;left:-40px;transform:rotate(-12deg);opacity:.7"></span><span class="led" style="width:300px;top:30px;right:-30px;transform:rotate(10deg);opacity:.45"></span></div>
+<div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(64px,9vw,130px) 22px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 min(100%,360px);display:flex;flex-direction:column;gap:24px">
+<span class="eyebrow in" style="animation-delay:100ms">Matrícula</span>
+<h1 class="in" style="animation-delay:220ms;font-size:clamp(46px,8vw,124px);line-height:.84"><span class="silver">Comece</span><br><span class="serif" style="color:#C7C7CC;font-size:.7em">hoje mesmo</span></h1>
+<p style="font-size:17px;line-height:1.65;color:#A1A1A6;font-weight:300">Preencha sua ficha em menos de 1 minuto. Ela chega no WhatsApp da unidade escolhida e a equipe já te responde sabendo seu objetivo e o que você quer treinar.</p>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
+<div class="glass rv" style="display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:18px"><b style="flex:none;width:36px;height:36px;border-radius:50%;background:#fff;color:#09090A;display:flex;align-items:center;justify-content:center;font-size:14px">1</b><span style="font-size:15px">Preencha a ficha do aluno</span></div>
+<div class="glass rv" style="display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:18px"><b style="flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:14px">2</b><span style="font-size:15px">Envie pelo WhatsApp</span></div>
+<div class="glass rv" style="display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:18px"><b style="flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:14px">3</b><span style="font-size:15px">A equipe confirma plano e primeiro treino</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#A1A1A6;padding-top:22px;border-top:1px solid rgba(255,255,255,.08)">
+<span>✓ Sem taxa de matrícula</span><span>✓ Sem fidelidade no Fit Prime</span><span>✓ Seus dados vão só para a Fit Club</span>
+</div>
+<figure style="position:relative;margin:8px 0 0;height:340px;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px -40px rgba(0,0,0,1)">
+<img class="ph" src="assets/halter.webp" alt="Aluno sorrindo durante o treino" style="object-position:center 30%">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,10,.85),transparent 55%)"></div>
+<figcaption style="position:absolute;left:24px;bottom:22px;font-family:Archivo;font-stretch:70%;font-weight:800;font-size:26px;text-transform:uppercase">Bem-vindo ao <span class="serif" style="font-size:1em">time</span></figcaption>
+</figure>
+</div>
+<div class="in" style="animation-delay:380ms;flex:1.5 1 min(100%,560px);border-radius:32px;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 40%,rgba(255,255,255,.28))">
+<div style="border-radius:31px;background:#111113;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<span style="font-family:Archivo;font-stretch:70%;font-weight:800;font-size:30px;text-transform:uppercase">Ficha do aluno</span>
+<span style="font-size:13px;color:#A1A1A6">{{progress}}/8 preenchidos</span>
+</div>
+<div style="height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:-14px"><div style="height:100%;width:{{pct}};background:#fff;box-shadow:0 0 12px #fff;border-radius:4px;transition:width .3s"></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:9px;font-size:12px;font-weight:600;letter-spacing:1.5px;color:#A1A1A6">NOME COMPLETO<input type="text" value="{{name}}" onChange="{{onName}}" placeholder="Seu nome"></label>
+<label style="display:flex;flex-direction:column;gap:9px;font-size:12px;font-weight:600;letter-spacing:1.5px;color:#A1A1A6">IDADE<input type="number" value="{{age}}" onChange="{{onAge}}" placeholder="Ex.: 28"></label>
+</div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:1.5px"><span style="font-weight:600;color:#A1A1A6">{{g.title}}</span><span style="color:#636366">{{g.hint}}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for></div>
+</div>
+</sc-for>
+<label style="display:flex;flex-direction:column;gap:9px;font-size:12px;font-weight:600;letter-spacing:1.5px;color:#A1A1A6">LESÕES, RESTRIÇÕES OU OBSERVAÇÕES<textarea value="{{notes}}" onChange="{{onNotes}}" rows="3" placeholder="Opcional — ex.: dor no joelho, quero avaliação na bioimpedância..." style="resize:vertical;font-size:15px"></textarea></label>
+<div style="border-radius:20px;padding:20px 22px;background:#0B0B0C;border:1px dashed rgba(255,255,255,.14)">
+<div style="font-size:11px;letter-spacing:2px;color:#636366;margin-bottom:10px">PRÉVIA DA MENSAGEM</div>
+<div style="font-size:14px;line-height:1.7;color:#C7C7CC;white-space:pre-line">{{preview}}</div>
+</div>
+<a class="gbtn" href="{{waLink}}" style="display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;font-size:17px;padding:20px;border-radius:999px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5z"></path></svg>Enviar ficha para {{unitLabel}}</a>
+</div>
+</div>
+</div>
+</section>
+<footer style="border-top:1px solid rgba(255,255,255,.06)"><div style="max-width:1240px;margin:0 auto;padding:30px 28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:13px;color:#8E8E93">
+<span>Mar Grande (71) 99702-7624 · Coroa (71) 99936-1762</span><a href="https://www.instagram.com/fitclubvc/" style="color:#fff">@fitclubvc</a></div></footer>
+</div></script>
+<script src="assets/morphdom.min.js"></script>
+<script src="assets/runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { name: '', age: '', notes: '', unit: 'Mar Grande', plan: 'Fit Prime', goal: '', level: '', time: '', mods: [] }; }
+  renderVals() {
+    const st = this.state;
+    const WA = { 'Mar Grande': '5571997027624', 'Coroa': '5571999361762' };
+    const pill = (on) => 'font-size:14px;font-weight:600;padding:12px 18px;border-radius:999px;border:1px solid ' + (on ? '#fff' : 'rgba(255,255,255,.14)') + ';background:' + (on ? '#fff' : 'rgba(255,255,255,.03)') + ';color:' + (on ? '#09090A' : '#E5E5EA') + (on ? ';box-shadow:0 0 20px rgba(255,255,255,.2)' : '');
+    const single = (key, title, hint, list) => ({ title, hint, opts: list.map((l) => ({ label: l, style: pill(st[key] === l), pick: () => this.setState({ [key]: st[key] === l && key !== 'unit' && key !== 'plan' ? '' : l }) })) });
+    const toggle = (l) => this.setState({ mods: st.mods.includes(l) ? st.mods.filter((x) => x !== l) : st.mods.concat(l) });
+    const groups = [
+      single('unit', 'UNIDADE', 'escolha 1', ['Mar Grande', 'Coroa']),
+      single('plan', 'PLANO DE INTERESSE', 'escolha 1', ['Fit Prime', 'Plano Anual', 'Wellhub / TotalPass', 'Ainda não sei']),
+      single('goal', 'SEU OBJETIVO', 'escolha 1', ['Emagrecer', 'Ganhar massa', 'Condicionamento', 'Saúde e bem-estar', 'Competição']),
+      { title: 'MODALIDADES DE INTERESSE', hint: 'marque várias', opts: ['Musculação', 'Funcional', 'Boxe', 'Muay Thai', 'Fit Dance', 'Ritbox', 'Aulas Kids', 'Bioimpedância'].map((l) => ({ label: (st.mods.includes(l) ? '✓ ' : '') + l, style: pill(st.mods.includes(l)), pick: () => toggle(l) })) },
+      single('level', 'EXPERIÊNCIA', 'escolha 1', ['Nunca treinei', 'Iniciante', 'Intermediário', 'Avançado']),
+      single('time', 'MELHOR HORÁRIO', 'escolha 1', ['Manhã', 'Tarde', 'Noite'])
+    ];
+    const v = (x) => x || '—';
+    const msg = [
+      'Olá, Fit Club! Quero fazer minha matrícula.', '',
+      '*FICHA DO ALUNO*',
+      '• Nome: ' + v(st.name), '• Idade: ' + v(st.age), '• Unidade: ' + st.unit, '• Plano: ' + st.plan,
+      '• Objetivo: ' + v(st.goal), '• Modalidades: ' + (st.mods.length ? st.mods.join(', ') : '—'),
+      '• Experiência: ' + v(st.level), '• Melhor horário: ' + v(st.time), '• Observações: ' + v(st.notes)
+    ].join('\n');
+    const progress = [st.name, st.age, st.unit, st.plan, st.goal, st.mods.length, st.level, st.time].filter(Boolean).length;
+    return {
+      groups, progress, pct: Math.round(progress / 8 * 100) + '%', unitLabel: st.unit,
+      name: st.name, age: st.age, notes: st.notes,
+      onName: (e) => this.setState({ name: e.target.value }),
+      onAge: (e) => this.setState({ age: e.target.value }),
+      onNotes: (e) => this.setState({ notes: e.target.value }),
+      preview: msg.replace(/\*/g, ''),
+      waLink: 'https://wa.me/' + WA[st.unit] + '?text=' + encodeURIComponent(msg)
+    };
+  }
+}
+mountPage(Component);
+</script>
+</body>
+</html>
