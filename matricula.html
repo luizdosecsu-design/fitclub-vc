@@ -73,15 +73,31 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 </nav>
 </header>
 
+<sc-if value="{{isView}}" hint-placeholder-val="{{ false }}">
+<section style="max-width:760px;margin:0 auto;padding:40px 20px 80px">
+<div class="glass" style="border-radius:24px;overflow:hidden">
+<div style="padding:26px 28px;background:linear-gradient(135deg,#1d1d20,#0d0d0f);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.08)">
+<div><span class="eyebrow">Ficha de matrícula · {{vdate}}</span><h1 class="h2" style="font-size:clamp(32px,6vw,48px);margin-top:8px"><span class="silver">{{vname}}</span></h1></div>
+<img src="assets/logo-white.png" alt="" style="height:54px">
+</div>
+<div style="padding:10px 28px 26px">
+<sc-for list="{{vrows}}" as="r" hint-placeholder-count="10"><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:15px"><span style="color:#8E8E93">{{r.k}}</span><span style="color:#fff;font-weight:600;text-align:right">{{r.v}}</span></div></sc-for>
+<div style="font-size:12px;letter-spacing:2px;color:#fff;font-weight:700;padding:22px 0 6px">SAÚDE (PAR-Q)</div>
+<sc-for list="{{vpq}}" as="r" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px"><span style="color:#C7C7CC">{{r.k}}</span><span style="{{r.alert}}">{{r.v}}</span></div></sc-for>
+<div style="padding:14px 0 0;font-size:14px;color:#C7C7CC"><b style="color:#fff">Observações:</b> {{vnotes}}</div>
+</div>
+</div>
+<button type="button" onClick="{{printIt}}" class="btn2" style="margin-top:16px;width:100%">Imprimir / salvar em PDF</button>
+</section>
+</sc-if>
 <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
 <section style="max-width:640px;margin:0 auto;padding:70px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;position:relative">
 <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><sc-for list="{{confetti}}" as="c" hint-placeholder-count="30"><span style="{{c}}"></span></sc-for></div>
 <img src="assets/logo-white.png" alt="" class="in" style="height:80px;filter:drop-shadow(0 0 30px rgba(255,255,255,.5))">
 <h1 class="in h2" style="animation-delay:150ms"><span class="silver">Bem-vindo(a)</span><br><span class="serif" style="font-size:.6em">ao time, {{firstName}}!</span></h1>
-<p class="in" style="animation-delay:300ms;font-size:17px;color:#C7C7CC;line-height:1.6">Sua ficha em PDF está pronta. Envie para a unidade {{unit}} e a equipe confirma seu plano e seu primeiro treino.</p>
+<p class="in" style="animation-delay:300ms;font-size:17px;color:#C7C7CC;line-height:1.6">Sua ficha foi preparada para a unidade {{unit}}. Se o WhatsApp não abriu sozinho, toque no botão abaixo e envie a mensagem.</p>
 <div class="in" style="animation-delay:450ms;display:flex;flex-direction:column;gap:10px;width:100%;max-width:400px">
-<button type="button" onClick="{{sendPdf}}" class="btn" style="width:100%">Enviar ficha (PDF) no WhatsApp</button>
-<button type="button" onClick="{{downloadPdf}}" class="btn2" style="width:100%">Baixar PDF</button>
+<a href="{{waLink}}" class="btn" style="width:100%">Enviar ficha no WhatsApp</a>
 <span style="font-size:12px;color:#8E8E93;line-height:1.5">{{sendHint}}</span>
 </div>
 <button type="button" onClick="{{edit}}" style="background:none;border:0;color:#A1A1A6;text-decoration:underline;font-size:14px">Editar ficha</button>
@@ -90,7 +106,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 
 <sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
 <section style="max-width:1000px;margin:0 auto;padding:clamp(36px,6vw,70px) 20px 80px">
-<div class="in" style="display:flex;flex-direction:column;gap:12px;margin-bottom:26px"><span class="eyebrow">Matrícula</span><h1 class="h2"><span class="silver">Ficha do aluno</span></h1><p style="font-size:16px;color:#A1A1A6;line-height:1.6;max-width:560px">Preencha em 2 minutos. Geramos sua ficha em PDF pronta para enviar no WhatsApp da unidade. Sem taxa de matrícula.</p></div>
+<div class="in" style="display:flex;flex-direction:column;gap:12px;margin-bottom:26px"><span class="eyebrow">Matrícula</span><h1 class="h2"><span class="silver">Ficha do aluno</span></h1><p style="font-size:16px;color:#A1A1A6;line-height:1.6;max-width:560px">Preencha em 2 minutos e envie direto no WhatsApp da unidade. Sem taxa de matrícula.</p></div>
 <div class="in glass" style="animation-delay:200ms;border-radius:26px;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:26px">
 <div style="height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden"><div style="height:100%;width:{{pct}};background:#fff;box-shadow:0 0 12px #fff;transition:width .3s"></div></div>
 <div style="font-size:12px;letter-spacing:2px;color:#fff;font-weight:700">1 · DADOS PESSOAIS</div>
@@ -110,7 +126,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <label style="display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:600;letter-spacing:1.5px;color:#A1A1A6">LESÕES, MEDICAMENTOS OU OBSERVAÇÕES<textarea value="{{notes}}" onChange="{{onNotes}}" rows="3" placeholder="Opcional" style="background:#0F0F11;color:#F5F5F4;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:15px;font:500 15px Inter,sans-serif;resize:vertical;outline:none"></textarea></label>
 <button type="button" onClick="{{toggleOk}}" style="display:flex;gap:12px;align-items:flex-start;text-align:left;background:none;border:0;color:#C7C7CC;font-size:14px;line-height:1.5;padding:0"><span style="{{okBox}}">{{okMark}}</span>Declaro que as informações são verdadeiras e autorizo a Fit Club a usá-las para minha matrícula.</button>
 <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#FCA5A5">{{err}}</span></sc-if>
-<button type="button" onClick="{{submit}}" class="btn" style="width:100%;font-size:17px;padding:20px">Gerar minha ficha em PDF →</button>
+<button type="button" onClick="{{submit}}" class="btn" style="width:100%;font-size:17px;padding:20px">Enviar minha ficha pelo WhatsApp →</button>
 </div>
 </section>
 </sc-if>
@@ -122,7 +138,9 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { nome: '', nasc: '', tel: '', email: '', bairro: '', unit: 'Mar Grande', plan: 'Fit Prime', goal: '', level: '', time: '', mods: [], how: '', pq: {}, notes: '', ok: false, err: '', done: false };
+    let view = null;
+    try { const q = new URLSearchParams(location.search).get('f'); if (q) view = JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) {}
+    this.state = { view: view, nome: '', nasc: '', tel: '', email: '', bairro: '', unit: 'Mar Grande', plan: 'Fit Prime', goal: '', level: '', time: '', mods: [], how: '', pq: {}, notes: '', ok: false, err: '', done: false };
   }
   pdf() {
     const s = this.state;
@@ -144,6 +162,17 @@ class Component extends DCLogic {
     return d;
   }
   fname() { return 'Ficha-FitClub-' + (this.state.nome || 'aluno').trim().split(/\s+/)[0] + '.pdf'; }
+  data() { const s = this.state; return { nome: s.nome, nasc: s.nasc, tel: s.tel, email: s.email, bairro: s.bairro, unit: s.unit, plan: s.plan, goal: s.goal, mods: s.mods, level: s.level, time: s.time, how: s.how, pq: this.Q.map((q, i) => s.pq[i] || '—'), notes: s.notes, dt: new Date().toLocaleDateString('pt-BR') }; }
+  link() { const b = btoa(unescape(encodeURIComponent(JSON.stringify(this.data())))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); return location.origin + location.pathname + '?f=' + b; }
+  waFull() {
+    const s = this.state, v = (x) => x || '—';
+    const n = s.unit === 'Coroa' ? '5571999361762' : '5571997027624';
+    const L = ['Olá, Fit Club ' + s.unit + '! Quero fazer minha matrícula. Segue minha ficha:', '',
+      '*FICHA DO ALUNO*', '• Nome: ' + v(s.nome), '• WhatsApp: ' + v(s.tel), '• Nascimento: ' + v(s.nasc), '• E-mail: ' + v(s.email), '• Bairro: ' + v(s.bairro), '',
+      '*TREINO*', '• Unidade: ' + s.unit, '• Plano: ' + s.plan, '• Objetivo: ' + v(s.goal), '• Modalidades: ' + (s.mods.join(', ') || '—'), '• Experiência: ' + v(s.level), '• Melhor horário: ' + v(s.time), '• Como conheceu: ' + v(s.how), '',
+      '*SAÚDE (PAR-Q)*'].concat(this.Q.map((q, i) => '• ' + q + ' ' + (s.pq[i] || '—'))).concat(['• Observações: ' + v(s.notes), '', '📄 Ver ficha completa:', this.link()]);
+    return 'https://wa.me/' + n + '?text=' + encodeURIComponent(L.join('\n'));
+  }
   waUrl() {
     const s = this.state;
     const n = s.unit === 'Coroa' ? '5571999361762' : '5571997027624';
@@ -171,8 +200,14 @@ class Component extends DCLogic {
     const progress = req.filter(Boolean).length;
     const conf = [];
     for (let i = 0; i < 30; i++) conf.push('position:absolute;top:-20px;left:' + ((i * 37) % 100) + '%;width:' + (6 + (i % 3) * 3) + 'px;height:' + (10 + (i % 4) * 3) + 'px;background:' + (i % 3 ? '#fff' : '#8E8E93') + ';border-radius:2px;opacity:.85;animation:fall ' + (2.4 + (i % 5) * 0.5) + 's ' + ((i % 7) * 0.2) + 's ease-in both');
+    const V = s.view;
+    const vrows = V ? [['Nome', V.nome], ['WhatsApp', V.tel], ['Nascimento', V.nasc], ['E-mail', V.email], ['Bairro', V.bairro], ['Unidade', V.unit], ['Plano', V.plan], ['Objetivo', V.goal], ['Modalidades', (V.mods || []).join(', ')], ['Experiência', V.level], ['Melhor horário', V.time], ['Como conheceu', V.how]].map(([k, x]) => ({ k, v: x || '—' })) : [];
+    const vpq = V ? this.Q.map((q, i) => ({ k: q, v: (V.pq || [])[i] || '—', alert: (V.pq || [])[i] === 'Sim' ? 'color:#FCA5A5;font-weight:700' : 'color:#fff;font-weight:600' })) : [];
     return {
-      done: s.done, notDone: !s.done, unit: s.unit, firstName: (s.nome || '').trim().split(/\s+/)[0],
+      isView: !!V, notView: !V, vrows, vpq, vnotes: V ? (V.notes || '—') : '', vdate: V ? V.dt : '', vname: V ? V.nome : '',
+      printIt: () => window.print(),
+      waLink: this.waFull(),
+      done: s.done && !V, notDone: !s.done && !V, unit: s.unit, firstName: (s.nome || '').trim().split(/\s+/)[0],
       confetti: conf,
       pct: Math.round(progress / req.length * 100) + '%',
       fields: [
@@ -203,11 +238,12 @@ class Component extends DCLogic {
         if (Object.keys(s.pq).length < 5) return this.setState({ err: 'Responda as 5 perguntas de saúde.' });
         if (!s.ok) return this.setState({ err: 'Confirme a declaração para continuar.' });
         this.setState({ done: true, err: '' });
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        try { window.scrollTo({ top: 0 }); } catch (e) {}
+        location.href = this.waFull();
       },
       sendPdf: () => this.sendPdf(),
       downloadPdf: () => { const d = this.pdf(); if (d) d.save(this.fname()); },
-      sendHint: 'No celular, escolha o WhatsApp e a conversa da Fit Club. No computador, o PDF é baixado e o WhatsApp abre: é só anexar o arquivo.',
+      sendHint: 'A mensagem já vai com todas as respostas e um link para a equipe ver sua ficha completa.',
       edit: () => this.setState({ done: false })
     };
   }
