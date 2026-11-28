@@ -53,7 +53,7 @@ input:focus,textarea:focus{border-color:#fff}
 @media (max-width:760px){.mnav{flex-wrap:nowrap!important;gap:10px!important}.mnav>a:first-child{display:none!important}.hov{background:linear-gradient(0deg,#09090A 18%,rgba(9,9,10,.82) 55%,rgba(9,9,10,.55))!important}.mhero{min-height:0!important}.mhp{display:none!important}.mgbtn{padding:20px 22px!important}.mgbtn>span:last-child{display:none!important}.mgbtn .gt{font-size:24px!important}}
 @media (max-width:760px){body{font-size:16px}.mtop{flex-wrap:nowrap!important;gap:10px!important}.mtop a,.mtop span{white-space:nowrap}.mtop .gbtn{padding:10px 16px!important}.mtop img{height:24px!important}.eyebrow{font-size:12px!important;letter-spacing:2.5px!important}.mcar>*{flex-basis:86%}.pn,.pn.on,.pnw:hover .pn:hover,.pnw:hover .pn.on:not(:hover){height:440px}.pn .tx p{font-size:16px!important}.mpad{padding:30px 24px!important}}
 @media (min-width:761px) and (max-width:1100px){.estl{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pnw{height:460px}}
-@media (max-width:900px){.plgrid{grid-template-columns:1fr!important}.plgrid .mfirst{order:-1;transform:none!important;margin-top:14px}}
+.plmob{display:none}@media (max-width:900px){.plgrid,.cmpdesk{display:none!important}.plmob{display:block}}
 .cchip{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#C7C7CC}.cmpbtn:hover .cmphint{color:#fff}@media (max-width:600px){.cmphint{display:none}}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-30px)}}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -334,7 +334,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;op
 </article>
 </div>
 
-<div class="rv glass" style="margin-top:28px;border-radius:24px;overflow:hidden">
+<div class="rv glass cmpdesk" style="margin-top:28px;border-radius:24px;overflow:hidden">
 <button type="button" onClick="{{toggleCmp}}" class="cmpbtn" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:inherit;text-align:left"><span style="display:flex;align-items:center;gap:16px"><span style="width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 3v18M15 3v18" opacity=".45"/></svg></span><span style="display:flex;flex-direction:column;gap:6px"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:24px;text-transform:uppercase;line-height:1">Compare os planos</span><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="cchip">Anual</span><span class="cchip" style="background:#fff;color:#09090A;border-color:#fff">Fit Prime</span><span class="cchip">Benefício</span></span></span></span><span style="display:flex;align-items:center;gap:12px;flex:none"><span class="cmphint" style="font-size:13px;color:#A1A1A6">{{cmpLabel}}</span><span style="{{cmpBtnSt}}">+</span></span></button>
 <sc-if value="{{cmpOpen}}" hint-placeholder-val="{{ false }}">
 <div style="overflow-x:auto;border-top:1px solid rgba(255,255,255,.08)"><div style="min-width:560px">
@@ -342,6 +342,39 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;op
 <sc-for list="{{compare}}" as="r" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:1.6fr repeat(3,minmax(0,1fr));font-size:14px;padding:15px 26px;border-bottom:1px solid rgba(255,255,255,.05);align-items:center"><span style="color:#E5E5EA">{{r.k}}</span><span style="display:flex;justify-content:center"><span style="{{r.aSt}}">{{r.a}}</span></span><span style="display:flex;justify-content:center;background:rgba(255,255,255,.05);margin:-15px 0;padding:15px 0"><span style="{{r.pSt}}">{{r.p}}</span></span><span style="display:flex;justify-content:center"><span style="{{r.bSt}}">{{r.b}}</span></span></div></sc-for>
 </div></div>
 </sc-if>
+</div>
+<div class="plmob">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;padding-top:14px">
+<a href="matricula.html?plano=anual" class="glass rv" style="position:relative;border-radius:18px;padding:16px 10px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;color:#fff">
+<span style="font-size:9px;font-weight:700;letter-spacing:1.4px;color:#8E8E93">12 MESES</span>
+<span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:21px;line-height:.95;text-transform:uppercase">Plano<br>Anual</span>
+<sc-if value="{{anualSet}}" hint-placeholder-val="{{ false }}"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:22px;line-height:1">R$ {{anualVal}}<small style="font-size:10px;color:#8E8E93;font-family:Inter,sans-serif;font-weight:500">/mês</small></span></sc-if>
+<sc-if value="{{anualUnset}}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;color:#A1A1A6;line-height:1.3">Valor sob<br>consulta</span></sc-if>
+<sc-if value="{{showSave}}" hint-placeholder-val="{{ false }}"><span style="font-size:9px;font-weight:800;background:#4ADE80;color:#062b14;padding:3px 6px;border-radius:999px">-{{saveYear}}</span></sc-if>
+<span style="margin-top:auto;width:100%;font-size:12px;font-weight:700;padding:9px 0;border-radius:999px;border:1px solid rgba(255,255,255,.25)">Escolher</span>
+</a>
+<a href="matricula.html?plano=prime" style="position:relative;border-radius:18px;padding:22px 10px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:linear-gradient(180deg,#fff,#E5E5EA);color:#09090A;box-shadow:0 18px 40px -16px rgba(255,255,255,.4)">
+<span style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#09090A;color:#fff;font-size:8.5px;font-weight:800;letter-spacing:1.2px;padding:5px 8px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.3)">★ MAIS ESCOLHIDO</span>
+<span style="font-size:9px;font-weight:700;letter-spacing:1.4px;color:#48484A">MENSAL</span>
+<span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:21px;line-height:.95;text-transform:uppercase">Fit<br>Prime</span>
+<sc-if value="{{primeSet}}" hint-placeholder-val="{{ false }}"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:22px;line-height:1">R$ {{primeVal}}<small style="font-size:10px;color:#636366;font-family:Inter,sans-serif;font-weight:500">/mês</small></span></sc-if>
+<sc-if value="{{primeUnset}}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;color:#48484A;line-height:1.3">Valor sob<br>consulta</span></sc-if>
+<span style="margin-top:auto;width:100%;font-size:12px;font-weight:800;padding:9px 0;border-radius:999px;background:#09090A;color:#fff">Assinar</span>
+</a>
+<a href="matricula.html?plano=beneficio" class="glass rv" style="position:relative;border-radius:18px;padding:16px 10px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;color:#fff">
+<span style="font-size:9px;font-weight:700;letter-spacing:1.4px;color:#8E8E93">EMPRESA</span>
+<span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:17px;line-height:.95;text-transform:uppercase;max-width:100%;overflow-wrap:anywhere">Wellhub<br>TotalPass</span>
+<span style="font-size:11px;color:#A1A1A6;line-height:1.3">Check-in<br>pelo app</span>
+<span style="margin-top:auto;width:100%;font-size:12px;font-weight:700;padding:9px 0;border-radius:999px;border:1px solid rgba(255,255,255,.25)">Usar</span>
+</a>
+</div>
+<div class="glass rv" style="margin-top:14px;border-radius:20px;overflow:hidden">
+<button type="button" onClick="{{toggleCmp}}" style="width:100%;background:none;border:0;color:#fff;cursor:pointer;padding:16px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:inherit;text-align:left"><span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:19px;text-transform:uppercase;line-height:1">Compare os planos</span><span style="font-size:12px;color:#8E8E93">O que cada plano inclui</span></span><span style="{{cmpBtnStM}}">+</span></button>
+<sc-if value="{{cmpOpen}}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid rgba(255,255,255,.08);padding:4px 12px 10px">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0 6px;font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-align:center;color:#8E8E93"><span>ANUAL</span><span style="color:#fff">FIT PRIME</span><span>BENEFÍCIO</span></div>
+<sc-for list="{{compare}}" as="r" hint-placeholder-count="6"><div style="padding:10px 0;border-top:1px solid rgba(255,255,255,.06)"><div style="font-size:13px;color:#E5E5EA;text-align:center;margin-bottom:8px">{{r.k}}</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;justify-items:center"><span style="{{r.aSt}}">{{r.a}}</span><span style="{{r.pSt}}">{{r.p}}</span><span style="{{r.bSt}}">{{r.b}}</span></div></div></sc-for>
+</div></sc-if>
+</div>
 </div>
 </section>
 
@@ -559,7 +592,7 @@ class Component extends DCLogic {
       faqOpen: st.faqOpen,
       faqIcon: st.faqOpen ? '−' : '+',
       faqHint: st.faqOpen ? 'Clique para fechar' : 'Taxa, cobrança, unidades e Wellhub/TotalPass. Clique para ver.',
-      cmpOpen: st.cmpOpen, cmpLabel: st.cmpOpen ? 'Fechar' : 'Ver detalhes', cmpBtnSt: 'width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:300;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s;' + (st.cmpOpen ? 'transform:rotate(45deg);background:#fff;color:#09090A' : 'background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)'), toggleCmp: () => this.setState({ cmpOpen: !st.cmpOpen }),
+      cmpOpen: st.cmpOpen, cmpLabel: st.cmpOpen ? 'Fechar' : 'Ver detalhes', cmpBtnSt: 'width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:300;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s;' + (st.cmpOpen ? 'transform:rotate(45deg);background:#fff;color:#09090A' : 'background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)'), cmpBtnStM: 'width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:300;transition:transform .35s cubic-bezier(.2,.8,.2,1);' + (st.cmpOpen ? 'transform:rotate(45deg);background:#fff;color:#09090A' : 'background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)'), toggleCmp: () => this.setState({ cmpOpen: !st.cmpOpen }),
       toggleFaq: () => this.setState({ faqOpen: !st.faqOpen }),
       units: [
         { tag: 'MATRIZ', name: 'Mar Grande', img: 'assets/vista.webp', addr: 'Av. Beira Mar, 4562 – 2º andar, Mar Grande, Vera Cruz – BA', feats: ['Vista total pro mar', 'Elevador', 'Grade completa de aulas'], phone: '(71) 99702-7624', wa: 'https://wa.me/5571997027624', map: 'https://www.google.com/maps/search/?api=1&query=Fit+Club+Vera+Cruz&query_place_id=ChIJR1un3G4HFgcRQXPiu081Yec', bg: 'linear-gradient(180deg,#3A3D42 0%,#1C1D20 45%,#09090A 100%)', l1: 'width:300px;top:60px;left:-30px;transform:rotate(-12deg)', l2: 'width:260px;top:110px;right:-20px;transform:rotate(10deg);opacity:.7' },
