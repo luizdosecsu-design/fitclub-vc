@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fitclub-vc.vercel.app/sitemap.xml
