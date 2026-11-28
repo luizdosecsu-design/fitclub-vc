@@ -1,1 +1,1 @@
-{"cleanUrls": true, "rewrites": [{"source": "/assets/:file", "destination": "/:file"}]}
+{"cleanUrls": true, "rewrites": [{"source": "/f", "destination": "/matricula"}, {"source": "/assets/:file", "destination": "/:file"}]}
