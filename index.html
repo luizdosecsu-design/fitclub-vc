@@ -58,30 +58,41 @@ input:focus,textarea:focus{border-color:#fff}
 </style>
 <style>html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{overflow-x:hidden}</style>
 <style>
-.fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:12px}
-.fwa{list-style:none;cursor:pointer;width:62px;height:62px;border-radius:50%;background:linear-gradient(160deg,#3BE477,#1DA851);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(37,211,102,.14),0 16px 36px -8px rgba(37,211,102,.55);animation:waPulse 2.6s ease-in-out infinite}
-.fwa::-webkit-details-marker{display:none}
-@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.45),0 16px 36px -8px rgba(37,211,102,.55)}50%{box-shadow:0 0 0 12px rgba(37,211,102,0),0 16px 36px -8px rgba(37,211,102,.55)}}
-.fabd{position:relative}.fmenu{position:absolute;right:0;bottom:74px;min-width:230px;padding:8px;border-radius:18px;background:rgba(18,18,20,.94);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px);box-shadow:0 24px 60px -12px #000;display:flex;flex-direction:column;gap:4px;animation:inUp .3s cubic-bezier(.16,1,.3,1) both}
+.fab{position:fixed;right:18px;bottom:22px;z-index:60;display:flex;flex-direction:column-reverse;align-items:center;gap:12px}
+.fwa,.fig{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px -6px rgba(0,0,0,.7);transition:transform .25s}
+.fwa{list-style:none;cursor:pointer;background:#25D366}.fwa::-webkit-details-marker{display:none}
+.fwa:hover,.fig:hover{transform:scale(1.06)}
+.fig{overflow:hidden}.fig svg{width:56px;height:56px}
+.fabd{position:relative}.fmenu{position:absolute;right:0;bottom:68px;min-width:230px;padding:8px;border-radius:18px;background:rgba(18,18,20,.95);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px);box-shadow:0 24px 60px -12px #000;display:flex;flex-direction:column;gap:4px;animation:inUp .3s cubic-bezier(.16,1,.3,1) both}
 .fmenu span{font-size:11px;letter-spacing:2px;color:#8E8E93;padding:8px 12px 4px;font-weight:600}
-.fmenu a{display:flex;justify-content:space-between;padding:13px 14px;border-radius:12px;font-weight:600;font-size:15px;background:rgba(255,255,255,.05)}.fmenu a:hover{background:rgba(255,255,255,.1)}.fmenu b{color:#8E8E93}
-.fig{width:56px;height:56px;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px -10px rgba(214,36,159,.55);transition:transform .3s}.fig:hover{transform:translateY(-2px) scale(1.04)}
+.fmenu a{display:flex;justify-content:space-between;padding:13px 14px;border-radius:12px;font-weight:600;font-size:15px;background:rgba(255,255,255,.05)}.fmenu b{color:#8E8E93}
+.rvjs .rv{animation:none!important;opacity:0;transform:translateY(42px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.rvjs .rv.vis{opacity:1;transform:none}
 @media (max-width:760px){
 .mcar{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;margin:0!important;padding:0!important;gap:14px!important}
 .mcar>*{flex:none!important;width:auto!important}
-.mcar.half{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-.mcar.half>*{padding:16px!important;min-height:0!important}
-.pnw{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;margin:0!important;padding:0!important;gap:10px!important}
-.pnw .pn,.pnw .pn.on{height:210px!important;flex:none!important}.pnw .pn:first-child{grid-column:span 2;height:260px!important}
-.pn .tx p{display:none}.pn .tx div{font-size:22px!important}
-.estr .et{font-size:14px!important;letter-spacing:0!important}.fab{right:14px;bottom:14px}.fwa{width:56px;height:56px}.fig{width:50px;height:50px}.fig svg{width:50px;height:50px}
+.mcar.half{grid-template-columns:1fr!important;gap:10px!important}
+.pnw{display:block!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important}
+.pnw .pn,.pnw .pn.on,.pnw:hover .pn:hover,.pnw:hover .pn.on:not(:hover){position:sticky!important;display:block;flex:none!important;height:440px!important;margin:0 0 16px!important;animation:none!important;opacity:1!important;transform:none!important;box-shadow:0 -18px 40px -10px rgba(0,0,0,.85)!important}
+.pnw .pn:nth-child(1){top:72px!important}.pnw .pn:nth-child(2){top:86px!important}.pnw .pn:nth-child(3){top:100px!important}.pnw .pn:nth-child(4){top:114px!important}.pnw .pn:nth-child(5){top:128px!important}
+.pn .lb,.pnw:hover .pn.on:not(:hover) .lb{display:none!important}
+.pn .tx,.pnw:hover .pn.on:not(:hover) .tx,.pnw:hover .pn:hover .tx{opacity:1!important;transform:none!important;left:22px!important;right:22px!important;bottom:22px!important}
+.pn .tx .eyebrow{display:inline-flex!important;font-size:11px!important}.pn .tx div{font-size:32px!important}.pn .tx p{display:block!important;font-size:15px!important}
+.dayc{min-height:0!important;padding:14px 18px!important;border-radius:18px!important}
+.dayc .dh{padding-bottom:8px!important}.dayc .dh span:first-child{font-size:24px!important}
+.dayc .de{flex-direction:row-reverse!important;align-items:center;justify-content:space-between;padding:10px 0!important;gap:10px!important}
+.dayc .de>div{gap:8px!important;flex-direction:row-reverse}.dayc .de>div span:first-child{font-size:17px!important}.dayc .de>span{font-size:15px!important;color:#fff!important}
+[style*="animation:mq"]{font-size:20px!important;padding:12px 0!important}
+div:has(>iframe){height:230px!important}
+.estr .et{font-size:14px!important;letter-spacing:0!important}
+.fab{right:14px;bottom:90px;gap:10px}.fwa,.fig,.fig svg{width:50px!important;height:50px!important}.fwa svg{width:25px;height:25px}.fmenu{bottom:62px}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ExerciseGym", "name": "Fit Club Vera Cruz - Mar Grande", "image": "https://fitclub-vc.vercel.app/r-mg-led.webp", "url": "https://fitclub-vc.vercel.app/", "telephone": "+55-71-99702-7624", "address": {"@type": "PostalAddress", "streetAddress": "Av. Beira Mar, 4562, 2º andar, Mar Grande", "addressLocality": "Vera Cruz", "addressRegion": "BA", "postalCode": "44470-000", "addressCountry": "BR"}, "geo": {"@type": "GeoCoordinates", "latitude": -12.9610621, "longitude": -38.6060828}, "hasMap": "https://maps.google.com/?cid=16672665912073155393", "priceRange": "$$", "sameAs": ["https://www.instagram.com/fitclubvc/"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "05:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "06:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "12:00"}]}, {"@type": "ExerciseGym", "name": "Fit Club Vera Cruz - Coroa", "image": "https://fitclub-vc.vercel.app/r-mg-led.webp", "url": "https://fitclub-vc.vercel.app/", "telephone": "+55-71-99936-1762", "address": {"@type": "PostalAddress", "streetAddress": "Rod. BA-001, 8595, Coroa", "addressLocality": "Vera Cruz", "addressRegion": "BA", "postalCode": "44470-000", "addressCountry": "BR"}, "geo": {"@type": "GeoCoordinates", "latitude": -13.0002958, "longitude": -38.6413335}, "hasMap": "https://www.google.com/maps/search/?api=1&query=-13.0002958,-38.6413335", "priceRange": "$$", "sameAs": ["https://www.instagram.com/fitclubvc/"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "05:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "06:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "12:00"}]}]}</script>
 </head>
 <body>
 <div id="app"></div>
-<script type="text/template" id="tpl"><div style="font-family:Inter,system-ui,sans-serif;color:#F5F5F4;background:#09090A;overflow:hidden">
+<script type="text/template" id="tpl"><div style="font-family:Inter,system-ui,sans-serif;color:#F5F5F4;background:#09090A;overflow-x:clip">
 <sc-if value="{{introOn}}" hint-placeholder-val="{{ false }}">
 <div style="{{introStyle}}">
 <video src="assets/intro.mp4" autoplay="" muted="" playsInline="" onEnded="{{endIntro}}" style="width:min(100%,1100px);height:auto"></video>
@@ -95,7 +106,7 @@ input:focus,textarea:focus{border-color:#fff}
 </a>
 <div class="mnav" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px">
 <a href="#localizacao" class="glass" style="display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:1.5px"><span style="{{dot}}"></span>{{statusShort}} · {{clockShort}}</a>
-<a href="https://www.instagram.com/fitclubvc/" aria-label="Instagram da Fit Club" style="display:flex"><svg aria-hidden="true" viewBox="0 0 48 48" width="30" height="30" style="display:block"><defs><radialGradient id="iga" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#iga)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="2" fill="#fff"/></svg></a>
+<a href="https://www.instagram.com/fitclubvc/" aria-label="Instagram da Fit Club" style="display:flex"><svg aria-hidden="true" viewBox="0 0 48 48" width="30" height="30" style="display:block"><defs><linearGradient id="iga" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#iga)"/><rect x="14" y="14" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="24" cy="24" r="4.8" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="29.6" cy="18.4" r="1.6" fill="#fff"/></svg></a>
 <a href="matricula.html" class="gbtn" style="font-weight:700;padding:10px 20px;border-radius:999px;font-size:14px">Matricule-se</a>
 </div>
 </nav>
@@ -308,14 +319,14 @@ input:focus,textarea:focus{border-color:#fff}
 </div>
 <div class="mcar half" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px">
 <sc-for list="{{days}}" as="d" hint-placeholder-count="6">
-<div style="{{d.card}}">
-<div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)">
+<div class="dayc" style="{{d.card}}">
+<div class="dh" style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)">
 <span class="silver" style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:34px;text-transform:uppercase;line-height:1">{{d.n}}</span>
 <span style="font-size:12px;color:#8E8E93">{{d.k}}</span>
 </div>
 <sc-if value="{{d.empty}}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#48484A;padding:12px 0">Sem aulas</span></sc-if>
 <sc-for list="{{d.c}}" as="c" hint-placeholder-count="2">
-<div style="display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.08)">
+<div class="de" style="display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.08)">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
 <span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:22px;color:#fff">{{c.h}}</span>
 <sc-if value="{{c.kids}}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;letter-spacing:1.5px;background:#fff;color:#09090A;padding:4px 8px;border-radius:999px">KIDS</span></sc-if>
@@ -402,7 +413,7 @@ input:focus,textarea:focus{border-color:#fff}
 <div><div style="color:#fff;font-weight:600">Mar Grande</div>Av. Beira Mar, 4562 – 2º andar<br>(71) 99702-7624</div>
 <div><div style="color:#fff;font-weight:600">Coroa</div>Rod. BA-001, 8595<br>(71) 99936-1762</div>
 <div><div style="color:#fff;font-weight:600">Horários</div>Seg–Sex 05h–22h<br>Sáb 06h–12h · Dom 08h–12h</div>
-<div><div style="color:#fff;font-weight:600">Siga</div><a href="https://www.instagram.com/fitclubvc/" style="display:inline-flex;align-items:center;gap:10px;color:#fff;margin-top:6px"><svg aria-hidden="true" viewBox="0 0 48 48" width="34" height="34" style="display:block"><defs><radialGradient id="igb" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#igb)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="2" fill="#fff"/></svg>@fitclubvc</a></div>
+<div><div style="color:#fff;font-weight:600">Siga</div><a href="https://www.instagram.com/fitclubvc/" style="display:inline-flex;align-items:center;gap:10px;color:#fff;margin-top:6px"><svg aria-hidden="true" viewBox="0 0 48 48" width="34" height="34" style="display:block"><defs><linearGradient id="igb" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#igb)"/><rect x="14" y="14" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="24" cy="24" r="4.8" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="29.6" cy="18.4" r="1.6" fill="#fff"/></svg>@fitclubvc</a></div>
 </div>
 <div style="position:relative;padding-top:40px">
 <div aria-hidden="true" style="position:absolute;left:50%;top:40px;width:70%;transform:translateX(-50%);height:2px;background:linear-gradient(90deg,transparent,#fff 50%,transparent);box-shadow:0 0 22px 3px rgba(255,255,255,.45)"></div>
@@ -417,7 +428,12 @@ input:focus,textarea:focus{border-color:#fff}
 </div>
 </footer>
 </div></script>
-<script src="assets/morphdom.min.js"></script>
+<script>
+(function(){var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+document.documentElement.classList.add(io?'rvjs':'x');
+window.__afterUpdate=function(){if(!io)return;document.querySelectorAll('.rv:not(.vis):not([data-o])').forEach(function(el){el.setAttribute('data-o','1');io.observe(el);});};
+})();
+</script><script src="assets/morphdom.min.js"></script>
 <script src="assets/runtime.js"></script>
 <script>
 class Component extends DCLogic {
@@ -529,7 +545,7 @@ class Component extends DCLogic {
   }
 }
 mountPage(Component);
-document.body.insertAdjacentHTML("beforeend","<div class=\"fab\"><details class=\"fabd\"><summary aria-label=\"Falar no WhatsApp\" class=\"fwa\"><svg aria-hidden=\"true\" viewBox=\"0 0 32 32\" width=\"30\" height=\"30\" fill=\"#fff\" style=\"display:block\"><path d=\"M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.75A13 13 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3zm0 23.7c-1.98 0-3.9-.53-5.58-1.53l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.66 10.66 0 0 1 5.33 16c0-5.9 4.8-10.7 10.7-10.7 5.9 0 10.68 4.8 10.68 10.7 0 5.9-4.79 10.7-10.67 10.7zm5.86-8.01c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.77.33 1.36.53 1.83.68.77.24 1.47.2 2.02.12.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z\"/></svg></summary>\n<div class=\"fmenu\"><span>FALE COM A UNIDADE</span>\n<a href=\"https://wa.me/5571997027624?text=Ol%C3%A1%2C%20Fit%20Club%20Mar%20Grande!%20Vim%20pelo%20site.\" >Mar Grande<b>\u2192</b></a>\n<a href=\"https://wa.me/5571999361762?text=Ol%C3%A1%2C%20Fit%20Club%20Coroa!%20Vim%20pelo%20site.\">Coroa<b>\u2192</b></a></div></details>\n<a href=\"https://www.instagram.com/fitclubvc/\" aria-label=\"Instagram da Fit Club\" class=\"fig\"><svg aria-hidden=\"true\" viewBox=\"0 0 48 48\" width=\"56\" height=\"56\" style=\"display:block\"><defs><radialGradient id=\"igc\" cx=\"30%\" cy=\"107%\" r=\"150%\"><stop offset=\"0\" stop-color=\"#fdf497\"/><stop offset=\".05\" stop-color=\"#fdf497\"/><stop offset=\".45\" stop-color=\"#fd5949\"/><stop offset=\".6\" stop-color=\"#d6249f\"/><stop offset=\".9\" stop-color=\"#285AEB\"/></radialGradient></defs><rect width=\"48\" height=\"48\" rx=\"13\" fill=\"url(#igc)\"/><rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" rx=\"8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.2\"/><circle cx=\"24\" cy=\"24\" r=\"6.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.2\"/><circle cx=\"31.6\" cy=\"16.4\" r=\"2\" fill=\"#fff\"/></svg></a></div>\n");
+document.body.insertAdjacentHTML("beforeend","<div class=\"fab\"><details class=\"fabd\"><summary aria-label=\"Falar no WhatsApp\" class=\"fwa\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"#fff\" style=\"display:block\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z\"/></svg></summary>\n<div class=\"fmenu\"><span>FALE COM A UNIDADE</span>\n<a href=\"https://wa.me/5571997027624?text=Ol%C3%A1%2C%20Fit%20Club%20Mar%20Grande!%20Vim%20pelo%20site.\" >Mar Grande<b>\u2192</b></a>\n<a href=\"https://wa.me/5571999361762?text=Ol%C3%A1%2C%20Fit%20Club%20Coroa!%20Vim%20pelo%20site.\">Coroa<b>\u2192</b></a></div></details>\n<a href=\"https://www.instagram.com/fitclubvc/\" aria-label=\"Instagram da Fit Club\" class=\"fig\"><svg aria-hidden=\"true\" viewBox=\"0 0 48 48\" width=\"56\" height=\"56\" style=\"display:block\"><defs><linearGradient id=\"igc\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FEDA75\"/><stop offset=\".3\" stop-color=\"#FA7E1E\"/><stop offset=\".55\" stop-color=\"#D62976\"/><stop offset=\".8\" stop-color=\"#962FBF\"/><stop offset=\"1\" stop-color=\"#4F5BD5\"/></linearGradient></defs><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"url(#igc)\"/><rect x=\"14\" y=\"14\" width=\"20\" height=\"20\" rx=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\"/><circle cx=\"24\" cy=\"24\" r=\"4.8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\"/><circle cx=\"29.6\" cy=\"18.4\" r=\"1.6\" fill=\"#fff\"/></svg></a></div>\n");
 </script>
 </body>
 </html>
