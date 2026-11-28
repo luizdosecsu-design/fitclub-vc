@@ -68,7 +68,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <script type="text/template" id="tpl"><div style="font-family:Inter,system-ui,sans-serif;color:#F5F5F4;background:#09090A;min-height:100vh">
 <header style="position:sticky;top:0;z-index:40;background:rgba(9,9,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)">
 <nav style="max-width:1000px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between">
-<a href="index.html" style="display:flex;align-items:center;gap:10px"><img src="logo-white.png" alt="" style="height:28px"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:20px;letter-spacing:2px">FIT CLUB</span></a>
+<a href="index.html" style="display:flex;align-items:center;gap:10px"><img src="assets/logo-white.png" alt="" style="height:28px"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:800;font-size:20px;letter-spacing:2px">FIT CLUB</span></a>
 <a href="index.html" class="btn2" style="padding:10px 16px;font-size:14px">← Voltar</a>
 </nav>
 </header>
@@ -76,7 +76,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
 <section style="max-width:640px;margin:0 auto;padding:70px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;position:relative">
 <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><sc-for list="{{confetti}}" as="c" hint-placeholder-count="30"><span style="{{c}}"></span></sc-for></div>
-<img src="logo-white.png" alt="" class="in" style="height:80px;filter:drop-shadow(0 0 30px rgba(255,255,255,.5))">
+<img src="assets/logo-white.png" alt="" class="in" style="height:80px;filter:drop-shadow(0 0 30px rgba(255,255,255,.5))">
 <h1 class="in h2" style="animation-delay:150ms"><span class="silver">Bem-vindo(a)</span><br><span class="serif" style="font-size:.6em">ao time, {{firstName}}!</span></h1>
 <p class="in" style="animation-delay:300ms;font-size:17px;color:#C7C7CC;line-height:1.6">Sua ficha em PDF está pronta. Envie para a unidade {{unit}} e a equipe confirma seu plano e seu primeiro treino.</p>
 <div class="in" style="animation-delay:450ms;display:flex;flex-direction:column;gap:10px;width:100%;max-width:400px">
@@ -116,7 +116,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 </sc-if>
 </div>
 </script>
-<script src="morphdom.min.js"></script><script src="runtime.js"></script><script src="jspdf.min.js"></script>
+<script src="assets/morphdom.min.js"></script><script src="assets/runtime.js"></script><script src="assets/jspdf.min.js"></script>
 
 <script>
 class Component extends DCLogic {
