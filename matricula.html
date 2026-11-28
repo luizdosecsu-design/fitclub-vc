@@ -136,10 +136,11 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 
 <script>
 class Component extends DCLogic {
+  get OPT() { return Component.OPTS; }
   constructor(p) {
     super(p);
     let view = null;
-    try { const q = new URLSearchParams(location.search).get('f'); if (q) view = JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) {}
+    try { const sp = new URLSearchParams(location.search), d = sp.get('d'), q = sp.get('f'); if (d) view = Component.decode(d); else if (q) view = JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) {}
     this.state = { view: view, nome: '', nasc: '', tel: '', email: '', bairro: '', unit: 'Mar Grande', plan: 'Fit Prime', goal: '', level: '', time: '', mods: [], how: '', pq: {}, notes: '', ok: false, err: '', done: false };
   }
   pdf() {
@@ -163,7 +164,28 @@ class Component extends DCLogic {
   }
   fname() { return 'Ficha-FitClub-' + (this.state.nome || 'aluno').trim().split(/\s+/)[0] + '.pdf'; }
   data() { const s = this.state; return { nome: s.nome, nasc: s.nasc, tel: s.tel, email: s.email, bairro: s.bairro, unit: s.unit, plan: s.plan, goal: s.goal, mods: s.mods, level: s.level, time: s.time, how: s.how, pq: this.Q.map((q, i) => s.pq[i] || '—'), notes: s.notes, dt: new Date().toLocaleDateString('pt-BR') }; }
-  link() { const b = btoa(unescape(encodeURIComponent(JSON.stringify(this.data())))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); return location.origin + location.pathname + '?f=' + b; }
+  link() {
+    const s = this.state, O = this.OPT, ix = (a, v) => { const i = a.indexOf(v); return i < 0 ? 'z' : i.toString(36); };
+    let m = 0; s.mods.forEach((x) => { const i = O.M.indexOf(x); if (i >= 0) m |= 1 << i; });
+    let q = 0; for (let i = 4; i >= 0; i--) q = q * 3 + (s.pq[i] === 'Sim' ? 1 : s.pq[i] === 'Não' ? 2 : 0);
+    const d = new Date(), dt = String(d.getDate()).padStart(2, '0') + String(d.getMonth() + 1).padStart(2, '0') + String(d.getFullYear()).slice(2);
+    const code = [ix(O.U, s.unit), ix(O.P, s.plan), ix(O.G, s.goal), ix(O.L, s.level), ix(O.T, s.time), ix(O.H, s.how)].join('') + m.toString(36).padStart(2, '0') + q.toString(36).padStart(2, '0');
+    const raw = [code, s.nome.trim(), s.tel.replace(/\D/g, ''), s.nasc.replace(/-/g, ''), s.email.trim(), s.bairro.trim(), s.notes.trim(), dt].join('~').replace(/~+$/, '');
+    const b = btoa(unescape(encodeURIComponent(raw))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const base = /vercel\.app$|fitclub/.test(location.hostname) ? location.origin + '/f' : location.origin + location.pathname;
+    return base + '?d=' + b;
+  }
+  static decode(b) {
+    const O = Component.OPTS;
+    const raw = decodeURIComponent(escape(atob(b.replace(/-/g, '+').replace(/_/g, '/'))));
+    const p = raw.split('~'), c = p[0], g = (a, ch) => (ch === 'z' || ch === undefined ? '' : a[parseInt(ch, 36)] || '');
+    const m = parseInt(c.slice(6, 8), 36) || 0; let q = parseInt(c.slice(8, 10), 36) || 0; const pq = [];
+    for (let i = 0; i < 5; i++) { const r = q % 3; q = Math.floor(q / 3); pq.push(r === 1 ? 'Sim' : r === 2 ? 'Não' : '—'); }
+    const nasc = p[3] ? p[3].slice(6, 8) + '/' + p[3].slice(4, 6) + '/' + p[3].slice(0, 4) : '';
+    const tel = p[2] ? p[2].replace(/^(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3') : '';
+    const dt = p[7] ? p[7].slice(0, 2) + '/' + p[7].slice(2, 4) + '/20' + p[7].slice(4) : '';
+    return { unit: g(O.U, c[0]), plan: g(O.P, c[1]), goal: g(O.G, c[2]), level: g(O.L, c[3]), time: g(O.T, c[4]), how: g(O.H, c[5]), mods: O.M.filter((x, i) => m & (1 << i)), pq, nome: p[1] || '', tel, nasc, email: p[4] || '', bairro: p[5] || '', notes: p[6] || '', dt };
+  }
   waFull() {
     const s = this.state, v = (x) => x || '—';
     const n = s.unit === 'Coroa' ? '5571999361762' : '5571997027624';
@@ -248,6 +270,8 @@ class Component extends DCLogic {
     };
   }
 }
+
+Component.OPTS = { U: ['Mar Grande', 'Coroa'], P: ['Fit Prime', 'Plano Anual', 'Wellhub / TotalPass', 'Ainda não sei'], G: ['Emagrecer', 'Ganhar massa', 'Condicionamento', 'Saúde e bem-estar', 'Reabilitação'], M: ['Musculação', 'Funcional', 'Boxe', 'Muay Thai', 'Fit Dance', 'Ritbox', 'Step', 'Aulas Kids'], L: ['Nunca treinei', 'Iniciante', 'Intermediário', 'Avançado'], T: ['Manhã', 'Tarde', 'Noite'], H: ['Instagram', 'Indicação', 'Google', 'Passando na frente'] };
 
 mountPage(Component);
 </script></body></html>
