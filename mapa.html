@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa Fit Club</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+html,body{margin:0;height:100%;background:#0E0E10;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#m{position:absolute;inset:0}
+.maplibregl-canvas{transition:filter 1s ease}
+.closed .maplibregl-canvas{filter:grayscale(1) brightness(.85)}
+.inv .maplibregl-canvas{filter:invert(.92) hue-rotate(180deg) brightness(.9)}
+.closed.inv .maplibregl-canvas{filter:invert(.92) grayscale(1) brightness(.9)}
+.maplibregl-ctrl-group{background:rgba(9,9,10,.82)!important;border-radius:14px!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important;overflow:hidden}
+.maplibregl-ctrl-group button{width:38px;height:38px;border:0!important}
+.maplibregl-ctrl-group button+button{border-top:1px solid rgba(255,255,255,.14)!important}
+.maplibregl-ctrl-icon{filter:invert(1)}
+.maplibregl-ctrl-attrib{background:rgba(9,9,10,.6)!important;color:#A1A1A6!important;font-size:10px!important}
+.maplibregl-ctrl-attrib a{color:#C7C7CC!important}
+.maplibregl-cooperative-gesture-screen{background:rgba(9,9,10,.72)!important;font-family:inherit;font-size:18px!important}
+.pin{display:flex;flex-direction:column;align-items:center;transform:translateY(-6px)}
+.chip{background:#F4F4F2;color:#09090A;font-weight:700;font-size:15px;letter-spacing:.01em;padding:9px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.45);white-space:nowrap;margin-bottom:10px}
+.chip small{font-weight:500;color:#55555A;font-size:12px;margin-left:6px}
+.logo{position:relative;width:62px;height:62px;border-radius:18px;background:#09090A;border:3px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.logo img{width:34px;height:34px;object-fit:contain}
+.logo:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-9px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:11px solid #fff}
+.dotw{position:relative;margin-top:16px;width:14px;height:14px}
+.dotw i{position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.dotw b{position:absolute;left:-14px;top:-14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.35);animation:pl 2.4s ease-out infinite}
+@keyframes pl{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.closed .logo{filter:grayscale(1)}
+</style></head>
+<body>
+<div id="m"></div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+(function(){
+var U={margrande:{n:'Mar Grande',ll:[-38.6060828,-12.9610621]},coroa:{n:'Coroa',ll:[-38.6413335,-13.0002958]}};
+var q=new URLSearchParams(location.search),u=U[q.get('u')]||U.margrande;
+if(q.get('s')==='closed')document.body.classList.add('closed');
+var DARK='https://tiles.openfreemap.org/styles/dark',LIGHT='https://tiles.openfreemap.org/styles/positron';
+var map=new maplibregl.Map({container:'m',style:DARK,center:u.ll,zoom:16.3,attributionControl:false,cooperativeGestures:true,pitchWithRotate:false,dragRotate:false,
+ locale:{'CooperativeGesturesHandler.MobileHelpText':'Use dois dedos para mover o mapa','CooperativeGesturesHandler.WindowsHelpText':'Use Ctrl + rolagem para dar zoom no mapa','CooperativeGesturesHandler.MacHelpText':'Use ⌘ + rolagem para dar zoom no mapa'}});
+map.touchZoomRotate.disableRotation();
+map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'OpenFreeMap © OpenMapTiles Data from OpenStreetMap'}),'bottom-right');
+if(window.innerWidth>=700)map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+var fell=false;
+map.on('error',function(e){if(!fell&&!map.isStyleLoaded()){fell=true;document.body.classList.add('inv');map.setStyle(LIGHT);}});
+function clean(){
+ try{map.getStyle().layers.forEach(function(l){
+  var id=l.id.toLowerCase();
+  if(/poi|transit|airport|aerodrome|rail|housenumber|ferry|aeroway|building-number|boundary|country|state/.test(id)||(l.type==='symbol'&&l.layout&&l.layout['icon-image']&&!/road|highway|shield|ref/.test(id)))
+   map.setLayoutProperty(l.id,'visibility','none');
+ });}catch(e){}
+}
+map.on('styledata',clean);
+var el=document.createElement('div');el.className='pin';
+el.innerHTML='<div class="chip">Fit Club<small>'+u.n+'</small></div><div class="logo"><img src="assets/logo-white.png" alt=""></div><div class="dotw"><b></b><i></i></div>';
+new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,10]}).setLngLat(u.ll).addTo(map);
+})();
+</script>
+</body></html>
