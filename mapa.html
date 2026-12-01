@@ -17,6 +17,9 @@ html,body{margin:0;height:100%;background:#0E0E10;font-family:Inter,system-ui,sa
 .maplibregl-ctrl-attrib a{color:#C7C7CC!important}
 .maplibregl-cooperative-gesture-screen{background:rgba(9,9,10,.72)!important;font-family:inherit;font-size:18px!important}
 .pin{display:flex;flex-direction:column;align-items:center;transform:translateY(-6px)}
+@media (max-height:340px){.pin{transform:translateY(-6px) scale(.72);transform-origin:50% 100%}}
+.maplibregl-ctrl-attrib.maplibregl-compact,.maplibregl-ctrl-attrib{max-width:100%}
+@media (max-height:340px){.maplibregl-ctrl-attrib{font-size:8px!important;line-height:1.2}}
 .chip{background:#F4F4F2;color:#09090A;font-weight:700;font-size:15px;letter-spacing:.01em;padding:9px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.45);white-space:nowrap;margin-bottom:10px}
 .chip small{font-weight:500;color:#55555A;font-size:12px;margin-left:6px}
 .logo{position:relative;width:62px;height:62px;border-radius:18px;background:#09090A;border:3px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
@@ -40,7 +43,8 @@ var DARK='https://tiles.openfreemap.org/styles/dark',LIGHT='https://tiles.openfr
 var map=new maplibregl.Map({container:'m',style:DARK,center:u.ll,zoom:16.3,attributionControl:false,cooperativeGestures:true,pitchWithRotate:false,dragRotate:false,
  locale:{'CooperativeGesturesHandler.MobileHelpText':'Use dois dedos para mover o mapa','CooperativeGesturesHandler.WindowsHelpText':'Use Ctrl + rolagem para dar zoom no mapa','CooperativeGesturesHandler.MacHelpText':'Use ⌘ + rolagem para dar zoom no mapa'}});
 map.touchZoomRotate.disableRotation();
-map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'OpenFreeMap © OpenMapTiles Data from OpenStreetMap'}),'bottom-right');
+map.addControl(new maplibregl.AttributionControl({compact:false}),'bottom-right');
+if(window.innerHeight<340)map.setPadding({top:90,bottom:10,left:0,right:0});
 if(window.innerWidth>=700)map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
 var fell=false;
 map.on('error',function(e){if(!fell&&!map.isStyleLoaded()){fell=true;document.body.classList.add('inv');map.setStyle(LIGHT);}});
